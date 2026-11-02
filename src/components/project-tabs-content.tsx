@@ -16,6 +16,43 @@ type Tab = {
 // 示例项目数据
 const projectsData: Project[] = [
   {
+    id: "robosyn",
+    title: "NeurIPS 2026 RoboSynChallenge",
+    organization: "Independent research · OC-Manip",
+    timeframe: "August 2026 - present",
+    description:
+      "NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing.",
+    highlights: [
+      "Ten bimanual manipulation tasks; compared learned policies with visual estimation plus planning and selected the approach task by task",
+      "Used paired comparisons, repeat-run noise checks and failure analysis to guide model, demonstration and delivery decisions",
+    ],
+    skills: ["Bimanual Manipulation", "Imitation Learning", "Policy Evaluation", "Visual Estimation", "Motion Planning"],
+    image: "/robot.webp",
+    category: "research",
+    content: (
+      <div className="text-[#333333]">
+        <h3 className="text-xl font-bold mb-3">Simulation result & real-robot final</h3>
+        <p className="mb-6 leading-relaxed">
+          NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round
+          (solo); advanced to the real-robot final (21 teams); final round ongoing.
+        </p>
+        <h3 className="text-xl font-bold mb-3">Problem & approach</h3>
+        <p className="mb-4 leading-relaxed">
+          Across ten bimanual manipulation tasks, I investigated how to decide
+          which changes improve actual execution under a limited training
+          budget. I compared learned policies with visual estimation plus
+          planning, selected the approach task by task, and used failure
+          analysis to decide whether to change the model, demonstrations or
+          inference behavior. Paired comparisons on my own test sets,
+          repeat-run noise checks and stage-by-stage failure analysis connected
+          evaluation to concrete delivery decisions. The main lesson was that
+          training metrics and a single success rate are insufficient to
+          explain where a policy succeeds or fails.
+        </p>
+      </div>
+    ),
+  },
+  {
     id: "visual-object-centric",
     title:
       "Self-Supervised Learning of a Visual Object-Centric Representation for Robotic Manipulation",
