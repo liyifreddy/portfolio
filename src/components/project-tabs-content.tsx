@@ -2492,110 +2492,152 @@ const projectsData: Project[] = [
     ),
   },
   {
-    id: "open-source-agent-tools",
-    title: "Open-Source Tools for Multi-Agent Research Runs",
+    id: "wombat-gate",
+    title: "wombat-gate: A Commit Queue for AI Agents",
     organization: "Personal · open source (MIT)",
     timeframe: "October 2026",
     description:
-      "Two small open-source tools for running many AI coding agents on one machine and one git working tree — each written in response to a real incident.",
+      "A commit queue for AI coding agents sharing one git repository: they wait their turn, and each commits only the paths it names.",
     highlights: [
-      "wombat-gate: a commit queue for AI agents sharing one git repository — they wait their turn, and each commits only the paths it names; the repository's git configuration is left untouched",
-      "dingo-pack: heavy-job slots and memory limits for many agents on one machine — heavy jobs wait for memory and run under a memory cap — plus a session roster to restore agents after a crash",
-      "Each tool answers a real incident: agents sharing a working tree fought over git's index.lock and committed each other's staged files; the machine ran out of memory and took every session down with it",
+      "Sessions wait for the same local lock and each commits only the paths it names; the repository's git configuration is left untouched",
+      "Written during the RoboSyn challenge, after several agents sharing one working tree fought over git's index.lock and committed each other's staged files",
+      "My own workspace repository commits through it today",
       "I set the requirements, the design and the review; the code was written with AI coding agents",
     ],
-    skills: [
-      "Bash",
-      "Git",
-      "tmux",
-      "Linux / WSL",
-      "cgroups",
-      "Claude Code",
-      "Codex",
-      "Open Source",
-    ],
-    image: "/projects/open-source-tools.webp",
+    skills: ["Bash", "Git", "Linux / WSL", "Claude Code", "Codex", "Open Source"],
+    image: "/projects/wombat-gate.webp",
     category: "personal",
     content: (
       <div className="text-[#333333]">
+        <h3 className="text-xl font-bold mb-3 mt-2">The Problem</h3>
         <p className="mb-6 leading-relaxed">
-          I built two open-source tools during the RoboSyn challenge, after
-          concurrent research sessions
-          caused problems with Git writes and local memory. I defined the
-          requirements, designed the behavior and reviewed the
-          implementations produced with coding agents.
+          During the RoboSyn challenge I ran several research sessions with
+          AI coding agents in one git working tree. They fought over
+          git&apos;s <code>index.lock</code>, and a commit from one session
+          could sweep up files another session had staged.
         </p>
 
-        <h3 className="text-xl font-bold mb-3 mt-6">wombat-gate</h3>
-        <ul className="list-disc pl-5 md:pl-8 space-y-2 mb-4">
+        <h3 className="text-xl font-bold mb-3 mt-6">What It Does</h3>
+        <ul className="list-disc pl-5 md:pl-8 space-y-2 mb-6">
           <li>
-            A commit queue for agents sharing one git repository: sessions
-            wait for the same local lock, and each commits only the paths it
-            names. It does not change the repository&apos;s git configuration.
+            Sessions queue for the same local lock, so only one writes to git
+            at a time.
           </li>
+          <li>Each session commits only the paths it names.</li>
           <li>
-            Written after several sessions sharing one working tree fought
-            over git&apos;s <code>index.lock</code> and swept up files another
-            session had staged.
-          </li>
-          <li>
-            Public on{" "}
-            <LinkPreview
-              url="https://github.com/liyifreddy/wombat-gate"
-              className="text-[#FD6142] hover:underline"
-            >
-              GitHub
-            </LinkPreview>{" "}
-            under MIT; current versions are on its{" "}
-            <LinkPreview
-              url="https://github.com/liyifreddy/wombat-gate/releases"
-              className="text-[#FD6142] hover:underline"
-            >
-              Releases page
-            </LinkPreview>
-            .
+            It does not change the repository&apos;s git configuration.
           </li>
         </ul>
 
-        <h3 className="text-xl font-bold mb-3 mt-6">dingo-pack</h3>
-        <ul className="list-disc pl-5 md:pl-8 space-y-2 mb-4">
-          <li>
-            Schedules heavy jobs on a single machine. Jobs wait for a slot and
-            available memory, then run with memory limits. Memory is admitted
-            by committed amount, then corrected from the measured peak once a
-            job has run for 60 seconds.
-          </li>
-          <li>
-            Some memory-accounting and session-registry extensions are still in my local versions and not yet released.
-          </li>
-          <li>
-            Written after the machine ran out of memory, the shared drive
-            dropped, and every session went down together.
-          </li>
-          <li>
-            Public on{" "}
-            <LinkPreview
-              url="https://github.com/liyifreddy/dingo-pack"
-              className="text-[#FD6142] hover:underline"
-            >
-              GitHub
-            </LinkPreview>{" "}
-            under MIT; current versions are on its{" "}
-            <LinkPreview
-              url="https://github.com/liyifreddy/dingo-pack/releases"
-              className="text-[#FD6142] hover:underline"
-            >
-              Releases page
-            </LinkPreview>
-            .
-          </li>
-        </ul>
+        <h3 className="text-xl font-bold mb-3 mt-6">How to Use It</h3>
+        <pre className="bg-[#f5f2eb] rounded-md p-3 mb-4 text-sm overflow-x-auto whitespace-pre">{`pipx install git+https://github.com/liyifreddy/wombat-gate
 
+wombat-gate commit -n -m "fix parser" -- src/parser   # dry run
+wombat-gate commit -m "fix parser" -- src/parser      # commit only these paths
+wombat-gate run -- git push                           # push, in turn`}</pre>
+        <p className="mb-6 leading-relaxed">
+          My own workspace repository commits through it today. I set the
+          requirements, designed the behavior and reviewed the
+          implementation produced with coding agents.
+        </p>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">Get It</h3>
         <p className="mb-4 leading-relaxed">
-          Both tools came from specific failures: Git contention and
-          accidental staging overlap for wombat-gate, and an out-of-memory
-          crash for dingo-pack. Each turns the operational fix into a
-          repeatable safeguard.
+          Public on{" "}
+          <LinkPreview
+            url="https://github.com/liyifreddy/wombat-gate"
+            className="text-[#FD6142] hover:underline"
+          >
+            GitHub
+          </LinkPreview>{" "}
+          under MIT; current versions are on its{" "}
+          <LinkPreview
+            url="https://github.com/liyifreddy/wombat-gate/releases"
+            className="text-[#FD6142] hover:underline"
+          >
+            Releases page
+          </LinkPreview>
+          .
+        </p>
+      </div>
+    ),
+  },
+  {
+    id: "dingo-pack",
+    title: "dingo-pack: Memory-Safe Heavy Jobs for Many Agents",
+    organization: "Personal · open source (MIT)",
+    timeframe: "October 2026",
+    description:
+      "Heavy-job slots and memory limits for many AI coding agents on one machine, plus a session roster to bring them back after a crash.",
+    highlights: [
+      "Heavy jobs wait for a slot and free memory, then run under a memory cap",
+      "Memory is admitted by committed amount, then corrected from the measured peak once a job has run for 60 seconds",
+      "A Claude Code session roster (save / restore), plus checks for leftover processes and machine health",
+      "Written during the RoboSyn challenge, after the machine ran out of memory, the shared drive dropped, and every session went down together",
+      "I set the requirements, the design and the review; the code was written with AI coding agents",
+    ],
+    skills: ["Bash", "tmux", "Linux / WSL", "cgroups", "Claude Code", "Open Source"],
+    image: "/projects/dingo-pack.webp",
+    category: "personal",
+    content: (
+      <div className="text-[#333333]">
+        <h3 className="text-xl font-bold mb-3 mt-2">The Problem</h3>
+        <p className="mb-6 leading-relaxed">
+          During the RoboSyn challenge many agent sessions shared one
+          machine. One day it ran out of memory, the shared drive dropped,
+          and every session went down together.
+        </p>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">What It Does</h3>
+        <ul className="list-disc pl-5 md:pl-8 space-y-2 mb-6">
+          <li>
+            Heavy jobs wait for a slot and available memory, then run with
+            memory limits.
+          </li>
+          <li>
+            Memory is admitted by committed amount, then corrected from the
+            measured peak once a job has run for 60 seconds.
+          </li>
+          <li>
+            A roster of Claude Code sessions: save the open sessions, and
+            restore them after a crash.
+          </li>
+          <li>
+            Some memory-accounting and session-registry extensions are still
+            in my local versions and not yet released.
+          </li>
+        </ul>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">How to Use It</h3>
+        <pre className="bg-[#f5f2eb] rounded-md p-3 mb-4 text-sm overflow-x-auto whitespace-pre">{`pipx install git+https://github.com/liyifreddy/dingo-pack
+
+dingo-pack run --heavy --mem 4G -- pytest   # wait for a slot and 4 GB, then run
+dingo-pack save                             # remember the open sessions
+dingo-pack restore                          # bring them back
+dingo-pack ghosts                           # processes whose session is gone
+dingo-pack doctor                           # what is wrong with this machine now`}</pre>
+        <p className="mb-6 leading-relaxed">
+          I set the requirements, designed the behavior and reviewed the
+          implementation produced with coding agents.
+        </p>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">Get It</h3>
+        <p className="mb-4 leading-relaxed">
+          Public on{" "}
+          <LinkPreview
+            url="https://github.com/liyifreddy/dingo-pack"
+            className="text-[#FD6142] hover:underline"
+          >
+            GitHub
+          </LinkPreview>{" "}
+          under MIT; current versions are on its{" "}
+          <LinkPreview
+            url="https://github.com/liyifreddy/dingo-pack/releases"
+            className="text-[#FD6142] hover:underline"
+          >
+            Releases page
+          </LinkPreview>
+          .
         </p>
       </div>
     ),

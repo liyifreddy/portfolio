@@ -739,7 +739,7 @@ export default function Home() {
         <h4 className="text-sm font-bold flex items-center">
           <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>Object-Centric Representations
         </h4>
-        <p className="text-xs text-gray-400">Imitation Learning, World-Action Models, Bimanual Manipulation, Motion Planning, Slot Attention, DINO ViT</p>
+        <p className="text-xs text-gray-400">Imitation Learning, World-Action Models, Bimanual Manipulation</p>
       </div>
 
       <div className="space-y-2">
@@ -747,7 +747,7 @@ export default function Home() {
         <h4 className="text-sm font-bold flex items-center">
           <span className="inline-block w-2 h-2 bg-[#B08642] rounded-full mr-2"></span>Low-Prevalence Detection
         </h4>
-        <p className="text-xs text-gray-400">Semantic Segmentation, Diffusion Models, 6D Pose Estimation, OOD Robustness, Domain Shift, Synthetic Data</p>
+        <p className="text-xs text-gray-400">Semantic Segmentation, Diffusion Models, Domain Shift</p>
       </div>
 
       <div className="space-y-2">
@@ -755,7 +755,7 @@ export default function Home() {
         <h4 className="text-sm font-bold flex items-center">
           <span className="inline-block w-2 h-2 bg-[#D2A554] rounded-full mr-2"></span>Pre-Registered Protocols
         </h4>
-        <p className="text-xs text-gray-400">Paired Comparisons, Re-run Noise Floors, Failure Funnels, Failure Taxonomy, Paired Bootstrap, Nested Cross-Validation</p>
+        <p className="text-xs text-gray-400">Paired Comparisons, Failure Taxonomy, Paired Bootstrap</p>
       </div>
 
       <div className="space-y-2">
@@ -763,7 +763,7 @@ export default function Home() {
         <h4 className="text-sm font-bold flex items-center">
           <span className="inline-block w-2 h-2 bg-[#C8954D] rounded-full mr-2"></span>PyTorch
         </h4>
-        <p className="text-xs text-gray-400">Docker (CPU-only inference), SLURM, FastAPI, AWS, Streamlit, Vue.js / Next.js, Reproducibility</p>
+        <p className="text-xs text-gray-400">Docker, SLURM, FastAPI</p>
       </div>
 
     </div>
