@@ -39,6 +39,12 @@ const projectsData: Project[] = [
       "Failure Analysis",
       "PyTorch",
       "Simulation",
+      "ACT",
+      "Diffusion Policy",
+      "SmolVLA",
+      "LeRobot",
+      "Multi-GPU DDP",
+      "Weights & Biases",
     ],
     image: "/projects/robosyn-tasks.webp",
     category: "research",
@@ -89,7 +95,9 @@ const projectsData: Project[] = [
           <li>
             Evaluated the experts first and fixed them where they failed. A
             fix was kept only if it did not narrow coverage or break cases
-            that already worked.
+            that already worked. In total I repaired the scripted experts on
+            eight of the ten tasks, each according to its root cause: coverage,
+            execution success or margin.
           </li>
         </ul>
 
@@ -146,12 +154,18 @@ const projectsData: Project[] = [
             submitted fixes; five of my pull requests to the competition code
             and its simulation framework were merged.
           </li>
+          <li>
+            Three of my issue reports were acted on by the organizers: two led
+            to fixes in the environment, and one was added to the
+            evaluation&apos;s compliance checks.
+          </li>
         </ul>
 
         <h3 className="text-xl font-bold mb-3">Status</h3>
         <p className="mb-4 leading-relaxed">
-          The real-robot final is under way. Further details will be published
-          after the final round.
+          Final models are due before 15 November 2026, when the organizers
+          begin evaluating the finalists&apos; policies on the real dual-arm
+          platform. Further details will be published after the final round.
         </p>
       </div>
     ),
@@ -168,10 +182,10 @@ const projectsData: Project[] = [
       "M.Sc. thesis, TU Darmstadt — submitted 23 March 2026, defended 17 April 2026, graded 1.3 (sehr gut). Investigated how frozen, self-supervised visual representations can be integrated into continuous robotic manipulation policies under standard hardware constraints (single 11–12 GB GPU).",
     highlights: [
       "Structure beats capacity: object-centric slots generalize +22.4pp over the strongest DINO baseline (55.0% vs 32.6% for global [CLS]) under matched conditions, same policy, no fine-tuning",
-      "On ManiSkill3 PickCube-v1, with a 2D spatial-goal anchor, exact calibration and native-resolution (224×224) rendering, the full system reached 68.7 ± 4.2% SR, within 3pp of a privileged 3D-oracle bound (71.7%), on a single 11–12 GB GPU with no encoder fine-tuning",
-      "Adapted the SPOT encoder (frozen DINO ViT-B/16 + Slot Attention) as a structural bottleneck compressing dense features into object-centric slots",
+      "On ManiSkill3 PickCube-v1, with a 2D spatial-goal anchor, exact calibration and native-resolution (224×224) rendering, the full system reached 68.7 ± 4.2% SR, within 3pp of a privileged 3D-oracle bound (71.7%), on a single 11 GB GPU with no encoder fine-tuning",
+      "Integrated the SPOT encoder with its official COCO weights (frozen DINO ViT-B/16 + Slot Attention) as a structural bottleneck compressing dense features into object-centric slots",
       "Failure taxonomy identified Near-Miss placement — not grasping — as the dominant failure mode under the pure-visual condition; an explicit 2D spatial-goal token took success from 31.0% to 55.0% at the same calibration and resolution, and with exact calibration and native-resolution rendering the full system reached 68.7%",
-      "Built an automated kinematic failure taxonomy separating spatial-precision (Near-Miss) from object-tracking (No-Grasp) failures; transfers across tasks",
+      "Built an automated kinematic failure taxonomy as a diagnostic tool, separating spatial-precision (Near-Miss) from object-tracking (No-Grasp) failures; run unmodified on StackCube-v1, it reports a different dominant failure (No-Grasp, 72%)",
       "Offline feature caching pipeline reduced per-epoch training from ~1-2 hours to ~1-2 minutes",
     ],
     skills: [
@@ -314,7 +328,7 @@ const projectsData: Project[] = [
               </tr>
               <tr className="border-b border-gray-200">
                 <td className="py-2 px-4 text-gray-500">
-                  3D Oracle (upper bound)
+                  3D Oracle (privileged)
                 </td>
                 <td className="py-2 px-4 text-right text-gray-500">
                   71.7 ± 4.1%
@@ -371,8 +385,11 @@ const projectsData: Project[] = [
             token and SPOT fixed, exact calibration gave 58.7 ± 3.4% success
             at 128×128. With the 2D anchor, exact calibration and native
             224×224 rendering, the full system reached 68.7 ± 4.2% on one 11
-            GB GPU, versus 71.7 ± 4.1% for the privileged, non-deployable 3D
-            oracle.
+            GB GPU, versus 71.7 ± 4.1% for the privileged 3D oracle. The
+            approximate-calibration runs were made while the 2D camera
+            intrinsics and extrinsics still contained errors; both
+            exact-calibration settings (58.7% and 68.7%) were run after they
+            were fixed.
           </li>
           <li>
             <strong>Fusion and history:</strong> parameter-free concatenation
@@ -386,8 +403,9 @@ const projectsData: Project[] = [
             normalization of the 9-DoF vector kept the gripper closed and gave
             0.0% success. The finger-width standard deviation was about 0.0108
             m, so normalization amplified that signal by approximately 100
-            times. Truncating the input to the 7 arm joints restored 31.0 ±
-            2.8%.
+            times. Group-wise Z-score normalization recovered only 6.7%
+            (single run); truncating the input to the 7 arm joints restored
+            31.0 ± 2.8%.
           </li>
           <li>
             <strong>Cross-task check:</strong> the same classifier ran
@@ -395,7 +413,16 @@ const projectsData: Project[] = [
             72% of episodes failed to grasp cube A. The fixed side camera was
             occluded during approach, and the frozen encoder had no temporal
             memory. The aligned policy reached 5.3 ± 2.2% in the separate
-            stability evaluation.
+            stability evaluation. The native StackCube setup (wrist camera, no
+            goal token) reached 1.5% in a single 200-episode run.
+          </li>
+          <li>
+            <strong>Loss weighting:</strong> three progress-based
+            loss-weighting schemes (time-weighted, U-shaped,
+            dimension-decoupled) all stayed below the 55.0 ± 2.9% baseline
+            (38.9 ± 0.8%, 34.8 ± 0.6%, 49.8 ± 3.4%). Dynamic loss weighting
+            could not compensate for missing spatial information in the
+            representation.
           </li>
           <li>
             <strong>A negative result that shaped the encoder choice:</strong>{" "}
@@ -430,7 +457,10 @@ const projectsData: Project[] = [
             <strong>Getting the measurement right first:</strong> local replay
             of the official expert demonstrations initially succeeded in about
             10% of episodes; fixing three causes (50-step truncation, the
-            physics backend, HDF5 key ordering) brought it to 100%.
+            physics backend, HDF5 key ordering) brought it to 100%. I also
+            fixed a train–evaluation camera misalignment that had left the
+            goal invisible, which raised in-training success from about 10% to
+            over 30%.
           </li>
           <li>
             <strong>Dataset:</strong> 1,000 expert demonstrations, ~77,000
@@ -441,7 +471,7 @@ const projectsData: Project[] = [
             stability test (300 episodes, 3 runs).
           </li>
           <li>
-            <strong>Thesis and paper:</strong> the thesis was graded 1.3 (sehr gut). A condensed, reorganized version was accepted as a first-author, peer-reviewed poster at the RSS 2026 Workshop From Perception to Action (non-archival). <LinkPreview url="https://arxiv.org/abs/2607.09825" className="text-[#FD6142] hover:underline">Paper</LinkPreview> · <LinkPreview url="https://openreview.net/forum?id=2HyzYL710J" className="text-[#FD6142] hover:underline">OpenReview</LinkPreview>.
+            <strong>Thesis and paper:</strong> the thesis was graded 1.3 (sehr gut). A condensed, reorganized version was accepted as a first-author, peer-reviewed poster at the RSS 2026 Workshop From Perception to Action: Representation-Centric Robot Autonomy (non-archival). <LinkPreview url="https://arxiv.org/abs/2607.09825" className="text-[#FD6142] hover:underline">Paper</LinkPreview> · <LinkPreview url="https://openreview.net/forum?id=2HyzYL710J" className="text-[#FD6142] hover:underline">OpenReview</LinkPreview>.
           </li>
         </ul>
       </div>
@@ -475,20 +505,24 @@ const projectsData: Project[] = [
       "OpenCV",
       "Docker",
       "SLURM",
+      "Blender",
+      "DaVinci Resolve",
     ],
     image: "/projects/repose0.webp",
     category: "research",
     content: (
       <div className="text-[#333333]">
         <p className="mb-6 leading-relaxed">
-          A two-person lab project (Yi Li and Jiayi Li) at Fraunhofer IGD. The
+          A two-person lab project (Yi Li and Jiayi Li; Advanced Visual Computing
+          Lab, TU Darmstadt) at Fraunhofer IGD. The
           question: can a conditional image-translation model change the style
           of a pose-annotated image while preserving its 6D pose cues? We
           generated physically-based rendering (PBR) data of YCB objects with
           BlenderProc, adapted CoCosNet-v2 for image translation and used
           CosyPose for pose estimation, with PyTorch and OpenCV. The PBR data
           was generated under my cluster account, and I wrote most of the final
-          report. The project ran on the Fraunhofer IGD SLURM cluster (A100),
+          report. Jiayi obtained access to DeepFashion; when my cluster account
+          ran into problems, I recovered the earlier data over SMB. The project ran on the Fraunhofer IGD SLURM cluster (A100),
           with Docker managing the containers.
         </p>
 
@@ -508,6 +542,11 @@ const projectsData: Project[] = [
             size 1280x1280, generating 10k training images and 2k validating
             images per object (10 textures for training; validation adds 5
             unseen ones), about two days per object on one node.
+          </li>
+          <li>
+            SLURM scheduled the rendering jobs in parallel. The three objects
+            gave 36,000 images in total (10k training and 2k validation each),
+            plus additional batches.
           </li>
           <li>
             Chroma-keyed supervisor-provided BOP videos of 21 YCB objects in
@@ -559,10 +598,11 @@ const projectsData: Project[] = [
         <h3 className="text-xl font-bold mb-4">Challenges and Solutions</h3>
         <ul className="list-disc pl-5 md:pl-8 space-y-1 mb-6">
           <li>
-            Encountered issues with account access on the Slurm cluster, leading
-            to delays and, after access ended in August 2023, moving to a
-            self-paid preemptible cloud instance (NVIDIA T4, 16 GB); when the
-            instance was reclaimed mid-month, the data was regenerated.
+            Encountered issues with account access on the Slurm cluster from
+            March to around June 2023, leading to delays and, after access
+            ended on 1 August 2023, moving to a self-paid preemptible cloud
+            instance (NVIDIA T4, 16 GB); when the instance was reclaimed
+            mid-month, the data was regenerated. I also rented an RTX 4070 Ti.
           </li>
           <li>
             Faced complex infrastructure bottlenecks for headless server
@@ -689,7 +729,7 @@ const projectsData: Project[] = [
             from 0.4 to 1.7 while the reconstruction loss stayed around 0.2.
           </li>
           <li>
-            Standard anti-overfitting steps (binary masks, larger tiles, data
+            Standard anti-overfitting steps (binary tumor-only masks, larger tiles, data
             augmentation) improved the image side; the mask side behaved the
             same.
           </li>
@@ -768,6 +808,8 @@ const projectsData: Project[] = [
       "Docker",
       "API development",
       "Hugging Face",
+      "CheckList",
+      "BERT / RoBERTa",
       "Linux",
       "Scientific Writing",
       "Git",
@@ -777,7 +819,8 @@ const projectsData: Project[] = [
     content: (
       <div>
         <p className="mb-4">
-          A four-person lab project on UKP-SQuARE, the question-answering
+          A four-person lab project (Data Analysis Software Project for Natural
+          Language, TU Darmstadt) on UKP-SQuARE, the question-answering
           platform of the UKP Lab at TU Darmstadt: analyzing and testing QA
           models through{" "}
           <span className="font-semibold">behavioral testing</span> and{" "}
@@ -787,7 +830,7 @@ const projectsData: Project[] = [
           of the core code, including the integration of{" "}
           <span className="font-semibold">BertViz</span> into UKP-SQuARE through{" "}
           <span className="font-semibold">Vue.js</span> and{" "}
-          <span className="font-semibold">modelinference API</span> with{" "}
+          <span className="font-semibold">model-inference API</span> with{" "}
           <span className="font-semibold">Docker</span>. We created a{" "}
           <span className="font-semibold">microservice</span> to run CheckList
           for <span className="font-semibold">behavioral testing</span> and
@@ -895,7 +938,7 @@ const projectsData: Project[] = [
   {
     id: "endoscopy-ood",
     title: "Out-of-Distribution Robustness for Endoscopy",
-    organization: "Medical & Environmental Computing (MEC-Lab)",
+    organization: "Medical & Environmental Computing (MEC-Lab), TU Darmstadt",
     timeframe: "December 2022 - February 2023",
     supervisor: "Henry Krumb",
     description:
@@ -1028,7 +1071,7 @@ const projectsData: Project[] = [
   {
     id: "escootar",
     title: "E-ScootAR: Unimodal Warnings for E-Scooter Riders",
-    organization: "Telecooperation Lab (TK)",
+    organization: "Telecooperation Lab (TK), TU Darmstadt",
     timeframe: "April 2021 - July 2021",
     supervisor: "Andrii Matviienko",
     description:
@@ -1036,7 +1079,7 @@ const projectsData: Project[] = [
     highlights: [
       "Published as CHI 2022 Extended Abstracts (Late-Breaking Work), evaluating AR, vibrotactile, and auditory warnings for preventing collisions with pedestrians",
       "Created visual warning system and virtual environment in Unity for Microsoft HoloLens 2",
-      "Conducted outdoor experiments with 13 participants, analyzing reaction time and safety using Jamovi",
+      "Co-ran a controlled outdoor study with 13 participants; the team analyzed reaction time and perceived safety with repeated-measures ANOVA in Jamovi",
       "Found that AR and auditory warnings create a better feeling of safety than vibrotactile warnings",
     ],
     skills: [
@@ -1047,7 +1090,6 @@ const projectsData: Project[] = [
       "UI/UX Design",
       "Statistical Analysis",
       "Jamovi",
-      "Arduino IDE",
       "Git",
     ],
     image: "/projects/escooter.webp",
@@ -1065,7 +1107,8 @@ const projectsData: Project[] = [
           <span className="font-semibold">e-scooter</span> riders. We augmented
           e-scooters with unimodal warnings to prevent collisions with
           pedestrians using AR notifications, vibrotactile feedback, and
-          auditory signals. I created the visual warning and virtual environment
+          auditory signals. The project started in the Hands-On HCI course at
+          TU Darmstadt. I created the visual warning and virtual environment
           in <span className="font-semibold">Unity</span>, and my teammates used
           Arduino IDE with NodeMCU to set up vibration motors and a reaction
           time tracking button. We conducted an{" "}
@@ -1149,8 +1192,8 @@ const projectsData: Project[] = [
         <ul className="list-disc pl-5 md:pl-8 space-y-0 ">
           <li>
             The work led to a peer-reviewed short paper and poster in CHI 2022
-            Extended Abstracts (Late-Breaking Work), DOI
-            10.1145/3491101.3519831.
+            Extended Abstracts (Late-Breaking Work), Article 406, pp. 1–7,
+            published 28 April 2022, DOI 10.1145/3491101.3519831.
           </li>
           <li>
             The study found faster reactions to AR and audio than to
@@ -1229,7 +1272,8 @@ const projectsData: Project[] = [
           </li>
           <li>
             Prepared protein structures from PDB with AutoDock Tools and ran
-            TBBPA–TRPML1 molecular docking with AutoDock Vina.
+            TBBPA–TRPML1 molecular docking with AutoDock Vina, optimizing
+            docking poses with the Lamarckian genetic algorithm.
           </li>
           <li>
             Used PyMOL to visualize the docking poses and protein–ligand
@@ -1349,7 +1393,10 @@ const projectsData: Project[] = [
           <li>
             Integrated data held in Palantir Foundry with uploaded Excel
             records and automated PDF extraction, so engineers could supply
-            the information needed for a blending prediction.
+            the information needed for a blending prediction. The Excel files
+            supplied batch numbers, raw-material lot numbers and raw-material
+            quality values; an automated PDF-extraction pipeline read the
+            raw-material quantities.
           </li>
           <li>
             Used scikit-learn pipelines to compare missing-value imputation,
@@ -1361,7 +1408,9 @@ const projectsData: Project[] = [
             Evaluated configurations in three stages: 5-fold grid search, 10
             random splits and an independent test set. Signal-to-noise
             analysis and drift checks helped assess what the small dataset
-            could support.
+            could support. I used PCA and t-SNE to visualize drift. Bayesian
+            optimization and Gaussian processes did not work well on this
+            data, and data augmentation was not a good fit.
           </li>
         </ul>
 
@@ -1384,7 +1433,8 @@ const projectsData: Project[] = [
           <li>
             Compared regression and boosting candidates, including AdaBoost,
             XGBoost and LightGBM. The July 2025 search selected KNNImputer,
-            StandardScaler, Select10Best and GradientBoosting.
+            StandardScaler, Select10Best and GradientBoosting. Four candidate
+            configurations went live on July 7, 2025.
           </li>
         </ul>
 
@@ -1485,7 +1535,7 @@ const projectsData: Project[] = [
       "SQLite",
       "Litestream",
       "Docker",
-      "AWS (EC2/S3)",
+      "AWS (EC2/S3/ECR)",
       "Azure DevOps",
       "SSO Integration",
     ],
@@ -1497,7 +1547,8 @@ const projectsData: Project[] = [
           I built and launched an internal laboratory equipment booking
           application from scratch, replacing a Power App + Power Automate
           workflow. Users can search for equipment and request a time slot;
-          administrators confirm bookings through email notifications.
+          administrators confirm bookings through email notifications sent via
+          Foundry&apos;s email service. The app was rolled out company-wide.
         </p>
 
         <h3 className="text-xl font-bold mb-3 mt-6">Tech Stack</h3>
@@ -1615,7 +1666,7 @@ const projectsData: Project[] = [
       "Award-winning project optimizing pigment manufacturing. In a six-person project team I built the asynchronous pipelines that extract fragmented legacy data, and the analysis that separated meaningful operator interventions from 'panic-driven' ones.",
     highlights: [
       "The project team (six people) earned the Surface Gernsheim Award 2024 for efficiency",
-      "Engineered an asynchronous Python pipeline to synchronize fragmented time-series data across legacy Aspen servers",
+      "Engineered an asynchronous Python pipeline to extract fragmented time-series sensor data from legacy Aspen servers",
       "Navigated dozens of scattered database tables to accurately locate sensors and production phases per batch",
       "Built phase-detection algorithms tuned per pigment class",
       "The frequency, magnitude and timing of manual setpoint changes separated meaningful interventions from panic-driven ones — evidence that less unnecessary intervention meant steadier yield",
@@ -1629,6 +1680,9 @@ const projectsData: Project[] = [
       "Phase Detection",
       "Process Optimization",
       "Collaborative Data Science",
+      "FastAPI",
+      "Streamlit",
+      "asyncio",
     ],
     image: "/projects/fred.webp",
     category: "corporate",
@@ -1664,7 +1718,9 @@ const projectsData: Project[] = [
             logic.
           </li>
           <li>
-            Built the Aspen data-retrieval tool, then rebuilt the pipeline
+            Built the Aspen data-retrieval tool (data requests completed in
+            November 2023, code handed over in March 2024), then rebuilt the
+            pipeline
             with FastAPI in March 2025. Batching, concurrent requests and
             resumable runs reduced retrieval from 4–5 hours to about 40
             minutes; a Streamlit interface accepted Excel input and showed
@@ -1715,8 +1771,8 @@ const projectsData: Project[] = [
     highlights: [
       "Analyzed key pharmaceutical production parameters (spray conditions, air flow, bed heights)",
       "Applied Box-Cox transformations and multiple scaling methods for skewed manufacturing data",
-      "Developed and compared Linear Regression, Random Forest, Gradient Boosting, SVR, Neural Networks, and PLS",
-      "Implemented NGBoost to provide calibrated confidence intervals alongside predictions",
+      "Developed and compared Linear Regression, Random Forest, Gradient Boosting, SVR, Neural Networks, PLS and ensemble models",
+      "Implemented NGBoost to provide calibrated prediction intervals alongside predictions",
       "Created interactive Plotly dashboards for monitoring key process parameters",
       "Conducted cross-product comparative analysis to identify shared patterns across multiple product lines",
     ],
@@ -1728,6 +1784,9 @@ const projectsData: Project[] = [
       "Statistical Analysis",
       "Fluid Bed Processing",
       "Pharmaceutical Manufacturing",
+      "Box-Cox",
+      "Plotly",
+      "scikit-learn",
     ],
     image: "/projects/parteck.webp",
     category: "corporate",
@@ -1779,7 +1838,7 @@ const projectsData: Project[] = [
           <li>
             Compared regression models for the process data, including linear
             regression, random forests, gradient boosting, SVR, neural
-            networks and PLS regression.
+            networks, PLS regression and ensembles.
           </li>
           <li>
             Used NGBoost to produce predictions with calibrated intervals,
@@ -1825,6 +1884,23 @@ const projectsData: Project[] = [
             product lines.
           </li>
         </ul>
+
+        <h4 className="text-lg font-semibold mb-2 text-[#816334]">
+          7. What I Saw on the Production Floor
+        </h4>
+        <p className="mb-4 leading-relaxed">
+          Process parameters had long been tuned by engineers&apos; experience
+          and intuition. The real sticking point came when a pharmaceutical
+          excipient had to reach a specification it had never been produced
+          at before: it simply would not converge. Experience could not say
+          where to go next once something went wrong, because these recipes
+          have many parameters, few samples and strongly correlated features,
+          and common sense does not work in that kind of high-dimensional
+          space. Data-driven methods offered candidate settings and a
+          judgement of how reliable they were, to be used together with the
+          engineers. I also saw that nobody was managing which data was being
+          accumulated, or whether it would make the next model stronger.
+        </p>
       </div>
     ),
   },
@@ -2069,7 +2145,7 @@ const projectsData: Project[] = [
       "Led product strategy from company registration to dual App Store launches",
       "Independently designed information architecture, UX/UI flows, and prototypes",
       "Coordinated cross-functional execution across technical, design, and marketing teams",
-      "Managed third-party SDK integrations (BeeCloud, Mob ShareSDK, JPush) and defined API formats",
+      "Researched third-party SDKs (BeeCloud, Mob ShareSDK, Mob SMS verification, JPush) and defined data formats with the backend engineers",
     ],
     skills: [
       "Product Management",
@@ -2136,7 +2212,7 @@ const projectsData: Project[] = [
         </h4>
         <ul className="list-disc pl-5 md:pl-8 space-y-1 mb-4">
           <li>
-            Assisted the technical supervisor in developing an LBS location
+            Assisted the technical lead in developing an LBS location
             service plan.
           </li>
           <li>
@@ -2443,7 +2519,8 @@ const projectsData: Project[] = [
     content: (
       <div className="text-[#333333]">
         <p className="mb-6 leading-relaxed">
-          I built two open-source tools after concurrent research sessions
+          I built two open-source tools during the RoboSyn challenge, after
+          concurrent research sessions
           caused problems with Git writes and local memory. I defined the
           requirements, designed the behavior and reviewed the
           implementations produced with coding agents.
@@ -2469,7 +2546,14 @@ const projectsData: Project[] = [
             >
               GitHub
             </LinkPreview>{" "}
-            under MIT; latest release v0.6.2.
+            under MIT; current versions are on its{" "}
+            <LinkPreview
+              url="https://github.com/liyifreddy/wombat-gate/releases"
+              className="text-[#FD6142] hover:underline"
+            >
+              Releases page
+            </LinkPreview>
+            .
           </li>
         </ul>
 
@@ -2477,10 +2561,12 @@ const projectsData: Project[] = [
         <ul className="list-disc pl-5 md:pl-8 space-y-2 mb-4">
           <li>
             Schedules heavy jobs on a single machine. Jobs wait for a slot and
-            available memory, then run with memory limits.
+            available memory, then run with memory limits. Memory is admitted
+            by committed amount, then corrected from the measured peak once a
+            job has run for 60 seconds.
           </li>
           <li>
-            The public release is v0.1.1. Later memory-accounting and session-registry extensions belong to my local versions.
+            Some memory-accounting and session-registry extensions are still in my local versions and not yet released.
           </li>
           <li>
             Written after the machine ran out of memory, the shared drive
@@ -2494,7 +2580,14 @@ const projectsData: Project[] = [
             >
               GitHub
             </LinkPreview>{" "}
-            under MIT; latest release v0.1.1.
+            under MIT; current versions are on its{" "}
+            <LinkPreview
+              url="https://github.com/liyifreddy/dingo-pack/releases"
+              className="text-[#FD6142] hover:underline"
+            >
+              Releases page
+            </LinkPreview>
+            .
           </li>
         </ul>
 
@@ -2635,10 +2728,12 @@ const projectsData: Project[] = [
       "Led media initiatives for VÜCD, promoting cultural exchange between Chinese and German communities through events, marketing, and digital content creation.",
     highlights: [
       "Helped plan and organize 'China Day' during the 25th Frankfurt Euro Finance Week in 2022",
-      "Planned Chinafest 2022 and 2023 in Frankfurt, focusing on traditional cultural experiences",
+      "Took part in Chinafest 2022 and 2023 in Frankfurt; for 2023 I planned the format and theme, the sponsorship proposal and the promotional materials",
       "Designed and organized the Infinitas Youth Arena experimental theater project with concerts and cultural salons",
       "Created social media presence and designed promotional materials using Figma, Photoshop, and Stable Diffusion AI",
       "Coordinated non-profit indoor concerts, managing themes, resources, and personnel",
+      "Founded Infinitas Youth, a youth arts and culture organization: defined its mission and values and designed all of its visuals, logo and posters",
+      "Organized 5 nonprofit indoor concerts (about 80+ attendees each), with Eventbrite ticketing that balanced ticket revenue against musician and venue costs",
     ],
     skills: [
       "Event Management",
@@ -2675,8 +2770,8 @@ const projectsData: Project[] = [
             Euro Finance Week in 2022.
           </li>
           <li>
-            Planned Chinafest 2022 and Chinafest 2023 in Frankfurt, focusing on
-            traditional cultural experiences.
+            Took part in Chinafest 2022 and Chinafest 2023 in Frankfurt, and
+            led the planning of the 2023 edition.
           </li>
           <li>
             Created Infinitas Youth Arena within the youth initiative and

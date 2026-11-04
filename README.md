@@ -14,6 +14,9 @@ delivery on real production data in semiconductor and chemical production.
 More recently I entered the NeurIPS 2026 RoboSynChallenge alone: 5th overall in the
 simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing.
 
+These days my research asks what a robot needs to know about the present, what its
+actions will change, and how to evaluate both honestly.
+
 The site collects the work in one place: publications, research and industry
 projects with the actual numbers attached, the timeline, and what I'm looking for next
 (PhD positions, industrial research, vision & medical AI).

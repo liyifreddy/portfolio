@@ -739,7 +739,7 @@ export default function Home() {
         <h4 className="text-sm font-bold flex items-center">
           <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>Object-Centric Representations
         </h4>
-        <p className="text-xs text-gray-400">Imitation Learning, Behavior Cloning, Slot Attention, DINO ViT, Action Chunking, Multi-View Fusion, ManiSkill3 / SAPIEN, Bimanual Manipulation, World-Action Models, Pose Estimation &amp; Motion Planning</p>
+        <p className="text-xs text-gray-400">Imitation Learning, World-Action Models, Bimanual Manipulation, Motion Planning, Slot Attention, DINO ViT</p>
       </div>
 
       <div className="space-y-2">
@@ -755,7 +755,7 @@ export default function Home() {
         <h4 className="text-sm font-bold flex items-center">
           <span className="inline-block w-2 h-2 bg-[#D2A554] rounded-full mr-2"></span>Pre-Registered Protocols
         </h4>
-        <p className="text-xs text-gray-400">Paired Comparisons, Re-run Noise Floors, Failure Funnels, Failure Taxonomy, Paired Bootstrap, Nested Cross-Validation, Power Analysis, Label-Noise Sensitivity, Group-Leakage Control</p>
+        <p className="text-xs text-gray-400">Paired Comparisons, Re-run Noise Floors, Failure Funnels, Failure Taxonomy, Paired Bootstrap, Nested Cross-Validation</p>
       </div>
 
       <div className="space-y-2">
@@ -819,7 +819,7 @@ export default function Home() {
           </div>
           <div className="min-w-0">
             <h4 className="text-base font-semibold text-[#B08642] truncate">PhD Positions</h4>
-            <p className="text-xs text-gray-600 line-clamp-2">Representations, world models and evaluation in robot learning</p>
+            <p className="text-xs text-gray-600 line-clamp-2">World models &amp; evaluation</p>
           </div>
         </motion.div>
 
@@ -830,7 +830,7 @@ export default function Home() {
           </div>
           <div className="min-w-0">
             <h4 className="text-base font-semibold text-[#B08642] truncate">Industrial Research</h4>
-            <p className="text-xs text-gray-600 line-clamp-2">Robot manipulation, representation learning and evaluation</p>
+            <p className="text-xs text-gray-600 line-clamp-2">Embodied AI &amp; manipulation</p>
           </div>
         </motion.div>
 
@@ -841,7 +841,7 @@ export default function Home() {
           </div>
           <div className="min-w-0">
             <h4 className="text-base font-semibold text-[#B08642] truncate">Vision &amp; Medical AI</h4>
-            <p className="text-xs text-gray-600 line-clamp-2">Detection and segmentation under scarce labels and domain shift</p>
+            <p className="text-xs text-gray-600 line-clamp-2">Medical imaging under shift</p>
           </div>
         </motion.div>
       </div>
@@ -972,8 +972,8 @@ export default function Home() {
                 Kshirsagar
               </p>
               <p className="mt-1 text-sm text-gray-400">
-                RSS 2026 Workshop <em>From Perception to Action</em> &middot;
-                poster &middot; non-archival
+                RSS 2026 Workshop <em>From Perception to Action: Representation-Centric
+                Robot Autonomy</em> &middot; peer-reviewed poster &middot; non-archival
               </p>
               <p className="mt-2 text-sm text-gray-400">
                 arXiv:{" "}
@@ -1049,7 +1049,7 @@ export default function Home() {
                 analysis
               </p>
               <p className="mt-1 text-sm text-gray-400">
-                Ecotoxicology and Environmental Safety, 2020 &middot; DOI{" "}
+                Ecotoxicology and Environmental Safety 192 (2020) 110255 &middot; DOI{" "}
                 <a
                   href="https://doi.org/10.1016/j.ecoenv.2020.110255"
                   target="_blank"
@@ -1074,12 +1074,18 @@ export default function Home() {
                 Representation for Robotic Manipulation
               </h3>
               <p className="mt-2 text-sm text-gray-400">
-                M.Sc. thesis, TU Darmstadt, 2026 &middot; Supervised by Prof. Jan
+                M.Sc. thesis, TU Darmstadt (IAS Lab) × École Centrale de Lyon
+                (LIRIS), 2026 &middot; Supervised by Prof. Jan
                 Peters, Prof. Liming Chen, Alexandre Chapin, Alap Kshirsagar
               </p>
               <p className="mt-1 text-sm text-gray-300">Grade 1.3 (sehr gut)</p>
             </motion.li>
           </ul>
+
+          <p className="max-w-4xl mx-auto mt-6 text-sm text-gray-400">
+            <span className="font-semibold text-gray-300">Service:</span>{" "}
+            Reviewer, RSS 2026 Workshop <em>From Perception to Action</em>
+          </p>
 
           <div className="max-w-4xl mx-auto mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <a
@@ -1371,8 +1377,7 @@ export default function Home() {
                       Apr 2019 - Apr 2026
                     </p>
                     <p className="text-gray-800 my-4">
-                      Focus on AI and deep learning, specializing in computer
-                      vision and ML systems. Minor in Entrepreneurship &
+                      Focus on AI, deep learning and computer vision. Minor in Entrepreneurship &
                       Innovation. Master's thesis on object-centric visual
                       representations for robotic manipulation, graded 1.3
                       (sehr gut), defended April 2026.

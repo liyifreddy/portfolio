@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://yili-dev.com"),
   title: "Yi Li — Robot Learning, Embodied AI & Object-Centric AI",
   description:
-    "Yi Li — M.Sc. Computer Science, TU Darmstadt. Object-centric visual representations for robotic manipulation. First-author paper at the RSS 2026 workshop From Perception to Action. NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing. Based in Darmstadt, Germany.",
+    "Yi Li — M.Sc. Computer Science, TU Darmstadt. Evaluation, state representations and world models for robot manipulation; M.Sc. thesis on object-centric visual representations. First-author paper at the RSS 2026 workshop From Perception to Action. NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing. Based in Darmstadt, Germany.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: "Yi Li",
     title: "Yi Li — Robot Learning, Embodied AI & Object-Centric AI",
     description:
-      "Object-centric visual representations for robotic manipulation. M.Sc. TU Darmstadt (IAS Lab × LIRIS). RSS 2026 workshop paper. NeurIPS 2026 RoboSynChallenge finalist.",
+      "Evaluation, state representations and world models for robot manipulation. M.Sc. TU Darmstadt (IAS Lab × LIRIS). RSS 2026 workshop paper. NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing.",
     images: [
       {
         url: "/og.png",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Yi Li — Robot Learning, Embodied AI & Object-Centric AI",
     description:
-      "Object-centric visual representations for robotic manipulation. NeurIPS 2026 RoboSynChallenge finalist.",
+      "Evaluation, state representations and world models for robot manipulation. NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing.",
     images: ["/og.png"],
   },
   icons: {

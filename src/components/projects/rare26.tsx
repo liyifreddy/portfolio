@@ -26,10 +26,10 @@ export const rare26Project: Project = {
     "A solo challenge entry in medical imaging: a frozen backbone, a 4096-parameter read-out head, and 1835 pre-registered cross-center comparisons, reported in full whether or not they found an improvement.",
   highlights: [
     "Asked whether the usual upgrades buy anything at this data scale, and measured the answer: with 158 positive training images, 11 pretrained backbones, 7 read-out heads, layer choice, one-class versus discriminant scoring, multiple-instance pooling, fusion, test-time augmentation and four robustness modules — 1835 paired cross-center comparisons in all",
-    "None was detectably better than the delivered configuration in both cross-center directions; 1415 of the 1835 comparisons (77%) established no improvement, and every one is published with the rule that classified it",
+    "None was detectably better than the delivered configuration in both cross-center directions; 1415 of the 1835 comparisons (77%) established no difference, and every one is published with the rule that classified it",
     "Made that negative credible: the adoption rule was written before each grid ran — both directions, paired bootstrap, a practical-significance threshold measured from a power curve rather than chosen, and never the argmax of a grid, since a nested search showed the inner loop's best cell was detectably worse on the fold it never saw in 9 of 22 cases",
     "The one change that survived scores each of the 49 spatial positions separately and pools the top 2% instead of averaging the feature map first, because averaging dilutes a small lesion — cross-center it cut residual false positives at 90% recall by 66.9% and 89.3%",
-    "Kept the encoder frozen by design, not by budget: a provider-pretrained GI-endoscopy ResNet-50 used unchanged, with only a 4096-parameter closed-form shrinkage discriminant fitted on its 7×7 feature map — which is what made 1835 closed-form comparisons affordable on one laptop GPU",
+    "Kept the encoder frozen by design: a provider-pretrained GI-endoscopy ResNet-50 used unchanged, with only a 4096-parameter closed-form shrinkage discriminant fitted on its 7×7 feature map — which is what made those 1835 comparisons affordable on one laptop GPU",
     "Delivered as a CPU-only container: 26.0 s end to end per 384-frame case on the evaluation hardware against a 600 s budget; the platform's stored results matched a local run with zero rank changes",
   ],
   skills: [
@@ -61,7 +61,9 @@ export const rare26Project: Project = {
         without a standardized acquisition protocol. The challenge test data
         came from 12 centers and included prospective collection. The scoring
         metric was positive predictive value at 90% recall, with prevalence
-        fixed at 1%.
+        fixed at 1%. Annotation itself is uncertain: on an independent
+        Barrett&apos;s dataset, the median pairwise IoU between five expert
+        annotators was 0.7047 over 500 pairs.
       </p>
       <p className="mb-4 leading-relaxed">
         I kept the provider-pretrained ResNet-50 / GastroNet-5M DINOv1
@@ -76,7 +78,9 @@ export const rare26Project: Project = {
         16 experiment families and 1,835 cross-center comparisons, one change
         was adopted. Of the comparisons, 1,415 (77%) established no
         difference: 734 ruled out a practically meaningful AUROC difference
-        and 681 remained inconclusive.
+        and 681 remained inconclusive. A further pooling-operator scan could
+        not be graded because it had no paired intervals; it is published as
+        well.
       </p>
 
       <h3 className="text-xl font-bold mb-3">
@@ -92,7 +96,9 @@ export const rare26Project: Project = {
       <ul className="list-disc pl-5 md:pl-8 space-y-2 mb-4">
         <li>
         Compared configurations with a paired bootstrap in both directions,
-        resampling positive and negative pseudo-case groups rather than
+        resampling positive and negative pseudo-case groups (300 resamples;
+        groups formed at similarity 0.95 from mutual 10-nearest neighbours
+        within a center) rather than
         treating every image as independent.
       </li>
         <li>
@@ -166,7 +172,9 @@ export const rare26Project: Project = {
       <p className="mb-4 leading-relaxed">
         For equal-weight multi-scale pooling in the train-c1 direction, false
         positives rose from 6 to 34 and specificity at 90% recall fell from
-        0.9917 to 0.9527. This experiment was run after submission and the
+        0.9917 to 0.9527. In the other direction (train c2), the same change
+        was detectably worse: ΔAUROC −0.0218 [−0.0380, −0.0081]. This
+        experiment was run after submission and the
         change was not adopted.
       </p>
       <p className="mb-6 leading-relaxed">
@@ -239,6 +247,8 @@ export const rare26Project: Project = {
               <td className="py-2 px-4">Learned parameters</td>
               <td className="py-2 px-4">
                 4,096 (one 2048-d discriminant + one 2048-d mean), ≈ 16 KB,
+                plus two calibration constants that only affect the sigmoid
+                output;
                 closed form — no backpropagation, no epochs, no loss curve
               </td>
             </tr>
@@ -253,8 +263,9 @@ export const rare26Project: Project = {
               <td className="py-2 px-4">Read-out</td>
               <td className="py-2 px-4">
         layer4 features, 7×7×2048; signed power transform, per-position
-        discriminant scoring and top-2% pooling. The shrinkage coefficient was
-        selected with 8 repetitions of grouped 5-fold cross-validation.
+        discriminant scoring and top-2% pooling. The single shrinkage
+        coefficient was selected from 10 candidates on pAUC(85–95) with 8
+        repetitions of grouped 5-fold cross-validation.
       </td>
             </tr>
             <tr className="border-b border-gray-200 bg-[#fbf3e5]/50">
@@ -262,7 +273,9 @@ export const rare26Project: Project = {
               <td className="py-2 px-4">
         CPU-only Docker container; one case contains 384 frames with a 600 s
         budget. End-to-end wall time, including startup and model loading:
-        26.0 s on evaluation hardware and 15.8 s on a laptop CPU. Peak CPU
+        26.0 s on the evaluation hardware (ml.r7i.large, 2 vCPU, 16 GB, no
+        GPU; 23× headroom) and 15.8 s on a laptop CPU (about 33.4 ms per frame
+        plus about 3.0 s fixed cost). Peak CPU
         memory: 2–3 GB.
       </td>
             </tr>
@@ -270,9 +283,12 @@ export const rare26Project: Project = {
               <td className="py-2 px-4">Reproduction</td>
               <td className="py-2 px-4">
         Two separate checks: offline computation versus the container on 16
-        official sample images, maximum absolute difference 4.917e-07;
-        platform-stored results versus a local run, maximum difference
-        1.31e-06 and Spearman 1.0000. The container also ran with network
+        official sample images, maximum absolute difference 4.917e-07 (mean
+        1.595e-07); platform-stored results versus a local run, maximum
+        difference 1.31e-06, zero rank changes and Spearman 1.0000. Training
+        and serving share the same resize path (torch interpolate with
+        antialias), which keeps the preprocessing gap at 0.258/255 on
+        average. The container also ran with network
         access disabled.
       </td>
             </tr>
@@ -305,10 +321,13 @@ export const rare26Project: Project = {
       </li>
       </ul>
       <p className="mb-6 leading-relaxed">
-        The challenge required MIT-licensed code as a condition of entry. I
+        The challenge required MIT-licensed code for inclusion in the final
+        leaderboard. I
         released the code and full method report, archived the software on
         Zenodo and submitted the official four-page method form with the
-        closed-testing entry.
+        closed-testing entry. I submitted to all three platform phases (sanity
+        check, open development and closed testing), and all three runs
+        succeeded.
       </p>
 
       <h3 className="text-xl font-bold mb-3">Code, Report and Figures</h3>
