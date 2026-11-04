@@ -18,30 +18,127 @@ const projectsData: Project[] = [
   {
     id: "robosyn",
     title: "NeurIPS 2026 RoboSynChallenge",
-    organization: "Independent research · OC-Manip",
+    organization: "NeurIPS 2026 competition · Team OC-Manip (solo)",
     timeframe: "August 2026 - present",
     description:
-      "Bimanual robot manipulation, from simulation to the real-robot final.",
-    highlights: [],
-    skills: ["Robot Learning", "Imitation Learning", "Evaluation", "Simulation"],
+      "Solo entry in a NeurIPS 2026 bimanual manipulation competition: I built and evaluated policies for all ten multi-stage tasks, combining a fine-tuned world-action model with visual estimation and motion planning.",
+    highlights: [
+      "NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing",
+      "Ten bimanual tasks, each with 4–7 stages and 350–1000 steps per episode, including hand-to-hand handovers and steps that require millimeter-level precision",
+      "Delivered all ten tasks alone through two routes: fine-tuning a world-action model on demonstrations I generated, and visual estimation combined with motion planning",
+      "Built evaluation into the whole development process: paired comparisons, re-run noise and failure analysis decided which changes went into the submission",
+    ],
+    skills: [
+      "Robot Learning",
+      "Bimanual Manipulation",
+      "Imitation Learning",
+      "World-Action Models",
+      "Pose Estimation",
+      "Motion Planning",
+      "Evaluation",
+      "Failure Analysis",
+      "PyTorch",
+      "Simulation",
+    ],
     image: "/projects/robosyn-tasks.webp",
     category: "research",
     content: (
       <div className="text-[#333333]">
+        <h3 className="text-xl font-bold mb-3">Overview</h3>
         <p className="mb-4 leading-relaxed">
           RoboSynChallenge is a NeurIPS 2026 competition in bimanual robot
-          manipulation, with a simulation round followed by a real-robot final.
+          manipulation. Policies were first evaluated on ten tasks in
+          simulation; the teams that advanced have their policies run by the
+          organizers on a shared real dual-arm platform in the final.
         </p>
-        <p className="mb-4 leading-relaxed">
-          5th overall in the simulation round (solo); advanced to the real-robot
-          final (21 teams); final round ongoing.
+        <p className="mb-4 leading-relaxed font-medium text-[#816334]">
+          5th overall in the simulation round (solo); advanced to the
+          real-robot final (21 teams); final round ongoing.
         </p>
-        <p className="mb-4 leading-relaxed">
-          I developed and evaluated manipulation policies and prepared the
-          simulation-round submission.
+        <p className="mb-6 leading-relaxed">
+          I entered alone as team OC-Manip and delivered policies for all ten
+          tasks. The work covered the demonstrations, the policies, the
+          evaluation and the submission.
         </p>
+
+        <h3 className="text-xl font-bold mb-3">The Tasks</h3>
+        <ul className="list-disc pl-5 md:pl-8 space-y-1 mb-6">
+          <li>Ten tabletop tasks, each performed with two arms.</li>
+          <li>
+            Each task has 4–7 stages, and an episode runs for 350–1000 steps.
+          </li>
+          <li>
+            Some tasks require handing an object from one hand to the other.
+          </li>
+          <li>
+            Several steps, such as placing, inserting and assembling, require
+            millimeter-level precision.
+          </li>
+        </ul>
+
+        <h3 className="text-xl font-bold mb-3">What I Did</h3>
+
+        <h4 className="text-lg font-semibold mb-2 mt-4 text-[#816334]">
+          1. Demonstrations
+        </h4>
+        <ul className="list-disc pl-5 md:pl-8 space-y-1 mb-4">
+          <li>
+            Generated my own training demonstrations with scripted experts in
+            the simulator.
+          </li>
+          <li>
+            Evaluated the experts first and fixed them where they failed. A
+            fix was kept only if it did not narrow coverage or break cases
+            that already worked.
+          </li>
+        </ul>
+
+        <h4 className="text-lg font-semibold mb-2 mt-4 text-[#816334]">
+          2. Two Routes
+        </h4>
+        <ul className="list-disc pl-5 md:pl-8 space-y-1 mb-4">
+          <li>
+            <strong>Learned policy:</strong> fine-tuned a world-action model
+            on these demonstrations and used it as the policy.
+          </li>
+          <li>
+            <strong>Estimation and planning:</strong> estimated object poses
+            from camera images and passed them to a motion planner.
+          </li>
+          <li>
+            Neither route was best on every task. I compared them task by task
+            and chose the route for each task from those comparisons.
+          </li>
+        </ul>
+
+        <h4 className="text-lg font-semibold mb-2 mt-4 text-[#816334]">
+          3. Evaluation Throughout Development
+        </h4>
+        <ul className="list-disc pl-5 md:pl-8 space-y-1 mb-6">
+          <li>
+            <strong>Paired comparisons:</strong> two policies run on the same
+            initial scenes and are compared scene by scene.
+          </li>
+          <li>
+            <strong>Re-run noise:</strong> the same configuration is run again
+            to measure how much the result moves on its own, before a
+            difference is read as real.
+          </li>
+          <li>
+            <strong>Failure analysis:</strong> each failed episode is traced
+            to the stage where it breaks down, so that the next change targets
+            that stage.
+          </li>
+          <li>
+            These readings, rather than a single success rate, decided which
+            changes went into the submission.
+          </li>
+        </ul>
+
+        <h3 className="text-xl font-bold mb-3">Status</h3>
         <p className="mb-4 leading-relaxed">
-          Details will be published after the final round.
+          The real-robot final is under way. Further details will be published
+          after the final round.
         </p>
       </div>
     ),
