@@ -21,33 +21,27 @@ const projectsData: Project[] = [
     organization: "Independent research · OC-Manip",
     timeframe: "August 2026 - present",
     description:
-      "NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing.",
-    highlights: [
-      "Ten bimanual manipulation tasks; compared learned policies with visual estimation plus planning and selected the approach task by task",
-      "Used paired comparisons, repeat-run noise checks and failure analysis to guide model, demonstration and delivery decisions",
-    ],
-    skills: ["Bimanual Manipulation", "Imitation Learning", "Policy Evaluation", "Visual Estimation", "Motion Planning"],
-    image: "/robot.webp",
+      "Bimanual robot manipulation, from simulation to the real-robot final.",
+    highlights: [],
+    skills: ["Robot Learning", "Imitation Learning", "Evaluation", "Simulation"],
+    image: "/projects/robosyn-tasks.webp",
     category: "research",
     content: (
       <div className="text-[#333333]">
-        <h3 className="text-xl font-bold mb-3">Simulation result & real-robot final</h3>
-        <p className="mb-6 leading-relaxed">
-          NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round
-          (solo); advanced to the real-robot final (21 teams); final round ongoing.
-        </p>
-        <h3 className="text-xl font-bold mb-3">Problem & approach</h3>
         <p className="mb-4 leading-relaxed">
-          Across ten bimanual manipulation tasks, I investigated how to decide
-          which changes improve actual execution under a limited training
-          budget. I compared learned policies with visual estimation plus
-          planning, selected the approach task by task, and used failure
-          analysis to decide whether to change the model, demonstrations or
-          inference behavior. Paired comparisons on my own test sets,
-          repeat-run noise checks and stage-by-stage failure analysis connected
-          evaluation to concrete delivery decisions. The main lesson was that
-          training metrics and a single success rate are insufficient to
-          explain where a policy succeeds or fails.
+          RoboSynChallenge is a NeurIPS 2026 competition in bimanual robot
+          manipulation, with a simulation round followed by a real-robot final.
+        </p>
+        <p className="mb-4 leading-relaxed">
+          5th overall in the simulation round (solo); advanced to the real-robot
+          final (21 teams); final round ongoing.
+        </p>
+        <p className="mb-4 leading-relaxed">
+          I developed and evaluated manipulation policies and prepared the
+          simulation-round submission.
+        </p>
+        <p className="mb-4 leading-relaxed">
+          Details will be published after the final round.
         </p>
       </div>
     ),

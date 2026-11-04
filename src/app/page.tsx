@@ -640,31 +640,28 @@ export default function Home() {
                   description={
                     <div className="space-y-3 p-4 flex flex-col h-full justify-center">
                       <p className="text-base leading-relaxed">
-                        I'm an{" "}
+                        I completed my master&apos;s in computer science at
                         <span className="text-black/70 font-semibold">
-                          AI researcher
+                          {" "}TU Darmstadt
                         </span>{" "}
-                        with an
+                        in April 2026. My thesis studied
                         <span className="text-black/70 font-semibold">
-                          {" "}
-                          engineer&apos;s habits
-                        </span>
-                        ,
-                        driven by a simple belief:
+                          {" "}object-centric visual representations
+                        </span>{" "}
+                        for robot imitation learning.
                       </p>
 
                       <div className="my-2 relative">
                         <p className="text-lg font-serif italic font-semibold text-[#B68D40] z-10 relative">
-                          "Technology should lift burdens, not just shift them."
+                          How can robots understand the present and act to
+                          bring about an intended outcome?
                         </p>
                       </div>
 
                       <p className="text-base leading-relaxed">
-                        I build intelligent systems that empower industries and
-                        research while staying
+                        Merck and RoboSynChallenge shaped my focus on
                         <span className="text-black/70 font-semibold">
-                          {" "}
-                          rooted in human impact
+                          {" "}evaluation and diagnosis
                         </span>
                         .
                       </p>
@@ -690,7 +687,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-base leading-relaxed text-gray-800">
-          Turning industrial data into production-ready AI. At Merck, my photoresist-blending models reached 83–95% first-time-right in testing, and I built the data pipeline for FRED 2.0, whose project team earned the Surface Gernsheim Award 2024 for efficiency.
+          At Merck, I applied machine learning to chemical production, working with process engineers on formulation models and phase detection to support decisions on the production floor.
         </p>
       </div>
 
@@ -705,7 +702,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-base leading-relaxed text-gray-800">
-          Bridging AI with the physical world. I design multimodal visual representations for robotic manipulation and medical imaging, empowering machines to solve complex real-world challenges.
+          I study visual representations for robot imitation learning. My recent work in bimanual manipulation connects policy development with evaluation of what happens during task execution.
         </p>
       </div>
 
@@ -720,7 +717,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-base leading-relaxed text-gray-800">
-          I build intelligent systems that people actually want to use. By combining deep learning with intuitive frontend interfaces, I make complex algorithms accessible to non-technical domain experts.
+          I build applications that let domain experts use machine learning in their work, from formulation tools for process engineers to a laboratory booking system at Merck.
         </p>
       </div>
     </div>
@@ -779,21 +776,21 @@ export default function Home() {
                     <div className="h-full p-4 flex flex-col">
                       <div className="space-y-4 text-base leading-relaxed">
                         <p>
-                          Growing up witnessing medical gaps and workers
-                          shoulder society's hardest tasks, I design AI that{" "}
+                          Seeing manual work in the factory where my father
+                          worked made me want robots to help with
                           <span className="text-black/70 font-semibold">
-                            reduces invisible labor
+                            {" "}physically demanding work
                           </span>
                           .
                         </p>
 
                         <p>
-                          Whether optimizing industrial production or tackling
-                          challenges with code, I measure success by{" "}
+                          Merck and robot manipulation taught me to
                           <span className="text-black/70 font-semibold">
-                            how many people breathe easier
-                          </span>
-                          .
+                            {" "}diagnose the process
+                          </span>{" "}
+                          before deciding what to change. A final score alone
+                          does not show where a system needs improvement.
                         </p>
                       </div>
                     </div>
