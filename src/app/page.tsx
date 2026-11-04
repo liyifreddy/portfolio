@@ -734,36 +734,108 @@ export default function Home() {
   description={
     <div className="grid grid-cols-2 gap-x-3 gap-y-10 overflow-y-auto h-[calc(100%-2rem)] p-3 my-10 mb-20">
       
-      <div className="space-y-2">
-        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Robot Learning & Embodied AI</h3>
-        <h4 className="text-sm font-bold flex items-center">
-          <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>Object-Centric Representations
-        </h4>
-        <p className="text-xs text-gray-400">Imitation Learning, World-Action Models, Bimanual Manipulation</p>
+      {/* 1. Robot Learning */}
+      <div className="space-y-3">
+        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Robot Learning</h3>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>Imitation Learning
+          </h4>
+          <p className="text-xs text-gray-400">Behavior Cloning, Action Chunking</p>
+        </div>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#B08642] rounded-full mr-2"></span>Object-Centric
+          </h4>
+          <p className="text-xs text-gray-400">Slot Attention, DINO ViT</p>
+        </div>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#D2A554] rounded-full mr-2"></span>Manipulation
+          </h4>
+          <p className="text-xs text-gray-400">World-Action Models, Bimanual</p>
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Vision & Medical Imaging</h3>
-        <h4 className="text-sm font-bold flex items-center">
-          <span className="inline-block w-2 h-2 bg-[#B08642] rounded-full mr-2"></span>Low-Prevalence Detection
-        </h4>
-        <p className="text-xs text-gray-400">Semantic Segmentation, Diffusion Models, Domain Shift</p>
+      {/* 2. Vision & Imaging */}
+      <div className="space-y-3">
+        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Vision &amp; Imaging</h3>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#C8954D] rounded-full mr-2"></span>Medical Imaging
+          </h4>
+          <p className="text-xs text-gray-400">Segmentation, Rare Findings</p>
+        </div>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#B7873D] rounded-full mr-2"></span>Generative AI
+          </h4>
+          <p className="text-xs text-gray-400">Diffusion Models, Synthetic Data</p>
+        </div>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#D7B672] rounded-full mr-2"></span>3D Vision
+          </h4>
+          <p className="text-xs text-gray-400">6D Pose, Multi-View Fusion</p>
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Evaluation & Data</h3>
-        <h4 className="text-sm font-bold flex items-center">
-          <span className="inline-block w-2 h-2 bg-[#D2A554] rounded-full mr-2"></span>Pre-Registered Protocols
-        </h4>
-        <p className="text-xs text-gray-400">Paired Comparisons, Failure Taxonomy, Paired Bootstrap</p>
+      {/* 3. Evaluation */}
+      <div className="space-y-3">
+        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Evaluation</h3>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#A67C3D] rounded-full mr-2"></span>Experiment Design
+          </h4>
+          <p className="text-xs text-gray-400">Paired Comparisons, Noise Floors</p>
+        </div>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#BF9146] rounded-full mr-2"></span>Statistics
+          </h4>
+          <p className="text-xs text-gray-400">Paired Bootstrap, Nested CV</p>
+        </div>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>Failure Analysis
+          </h4>
+          <p className="text-xs text-gray-400">Taxonomy, Pre-Registration</p>
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Engineering & Delivery</h3>
-        <h4 className="text-sm font-bold flex items-center">
-          <span className="inline-block w-2 h-2 bg-[#C8954D] rounded-full mr-2"></span>PyTorch
-        </h4>
-        <p className="text-xs text-gray-400">Docker, SLURM, FastAPI</p>
+      {/* 4. Engineering */}
+      <div className="space-y-3">
+        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Engineering</h3>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#BF9146] rounded-full mr-2"></span>Deep Learning
+          </h4>
+          <p className="text-xs text-gray-400">PyTorch, CUDA, Multi-GPU DDP</p>
+        </div>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>HPC &amp; DevOps
+          </h4>
+          <p className="text-xs text-gray-400">SLURM, Docker, AWS, Linux</p>
+        </div>
+
+        <div className="space-y-1">
+          <h4 className="text-sm font-bold flex items-center">
+            <span className="inline-block w-2 h-2 bg-[#B08642] rounded-full mr-2"></span>Apps &amp; MLOps
+          </h4>
+          <p className="text-xs text-gray-400">FastAPI, Streamlit, W&amp;B</p>
+        </div>
       </div>
 
     </div>
