@@ -732,116 +732,83 @@ export default function Home() {
 <BentoGridItem
   title="Technical Skills"
   description={
-    <div className="grid grid-cols-2 gap-x-3 gap-y-10 overflow-y-auto h-[calc(100%-2rem)] p-3 my-10 mb-20">
-      
-      {/* 1. Robot Learning */}
-      <div className="space-y-3">
-        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Robot Learning</h3>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>Imitation Learning
+    <div className="flex flex-col gap-8 md:gap-0 md:justify-evenly md:flex-1 md:min-h-0 overflow-y-auto p-3 xl:px-1 my-4 md:my-0">
+      {/* 第 1 排：左右两组按行对齐 */}
+      <div className="grid grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-3 xl:gap-x-2">
+        {/* 1. Robot Learning */}
+        <div className="grid grid-rows-subgrid row-span-7">
+          <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Robot Learning</h3>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2 mt-1.5 shrink-0"></span>Imitation Learning
           </h4>
-          <p className="text-xs text-gray-400">Behavior Cloning, Action Chunking</p>
+          <p className="text-xs text-gray-400 mt-1">Behavior Cloning, Action Chunking</p>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#B08642] rounded-full mr-2 mt-1.5 shrink-0"></span>Object-Centric
+          </h4>
+          <p className="text-xs text-gray-400 mt-1">Slot Attention, DINO ViT</p>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#D2A554] rounded-full mr-2 mt-1.5 shrink-0"></span>Manipulation
+          </h4>
+          <p className="text-xs text-gray-400 mt-1">World-Action Models, Bimanual</p>
         </div>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#B08642] rounded-full mr-2"></span>Object-Centric
+        {/* 2. Vision & Imaging */}
+        <div className="grid grid-rows-subgrid row-span-7 lg:mt-6 xl:mt-0">
+          <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Vision &amp; Imaging</h3>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#C8954D] rounded-full mr-2 mt-1.5 shrink-0"></span>Medical Imaging
           </h4>
-          <p className="text-xs text-gray-400">Slot Attention, DINO ViT</p>
-        </div>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#D2A554] rounded-full mr-2"></span>Manipulation
+          <p className="text-xs text-gray-400 mt-1">Segmentation, Rare Findings</p>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#B7873D] rounded-full mr-2 mt-1.5 shrink-0"></span>Generative AI
           </h4>
-          <p className="text-xs text-gray-400">World-Action Models, Bimanual</p>
-        </div>
-      </div>
-
-      {/* 2. Vision & Imaging */}
-      <div className="space-y-3">
-        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Vision &amp; Imaging</h3>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#C8954D] rounded-full mr-2"></span>Medical Imaging
+          <p className="text-xs text-gray-400 mt-1">Diffusion Models, Synthetic Data</p>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#D7B672] rounded-full mr-2 mt-1.5 shrink-0"></span>3D Vision
           </h4>
-          <p className="text-xs text-gray-400">Segmentation, Rare Findings</p>
-        </div>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#B7873D] rounded-full mr-2"></span>Generative AI
-          </h4>
-          <p className="text-xs text-gray-400">Diffusion Models, Synthetic Data</p>
-        </div>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#D7B672] rounded-full mr-2"></span>3D Vision
-          </h4>
-          <p className="text-xs text-gray-400">6D Pose, Multi-View Fusion</p>
+          <p className="text-xs text-gray-400 mt-1">6D Pose, Multi-View Fusion</p>
         </div>
       </div>
 
-      {/* 3. Evaluation */}
-      <div className="space-y-3">
-        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Evaluation</h3>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#A67C3D] rounded-full mr-2"></span>Experiment Design
+      {/* 第 2 排：左右两组按行对齐 */}
+      <div className="grid grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-3 xl:gap-x-2">
+        {/* 3. Evaluation */}
+        <div className="grid grid-rows-subgrid row-span-7">
+          <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Evaluation</h3>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#A67C3D] rounded-full mr-2 mt-1.5 shrink-0"></span>Experiment Design
           </h4>
-          <p className="text-xs text-gray-400">Paired Comparisons, Noise Floors</p>
+          <p className="text-xs text-gray-400 mt-1">Paired Comparisons, Noise Floors</p>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#BF9146] rounded-full mr-2 mt-1.5 shrink-0"></span>Statistics
+          </h4>
+          <p className="text-xs text-gray-400 mt-1">Paired Bootstrap, Nested CV</p>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2 mt-1.5 shrink-0"></span>Failure Analysis
+          </h4>
+          <p className="text-xs text-gray-400 mt-1">Taxonomy, Pre-Registration</p>
         </div>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#BF9146] rounded-full mr-2"></span>Statistics
+        {/* 4. Engineering */}
+        <div className="grid grid-rows-subgrid row-span-7 lg:mt-6 xl:mt-0">
+          <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Engineering</h3>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#BF9146] rounded-full mr-2 mt-1.5 shrink-0"></span>Deep Learning
           </h4>
-          <p className="text-xs text-gray-400">Paired Bootstrap, Nested CV</p>
-        </div>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>Failure Analysis
+          <p className="text-xs text-gray-400 mt-1">PyTorch, CUDA, Multi-GPU DDP</p>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2 mt-1.5 shrink-0"></span>HPC &amp; DevOps
           </h4>
-          <p className="text-xs text-gray-400">Taxonomy, Pre-Registration</p>
-        </div>
-      </div>
-
-      {/* 4. Engineering */}
-      <div className="space-y-3">
-        <h3 className="text-lg font-bold mb-1 text-[#FD6142]">Engineering</h3>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#BF9146] rounded-full mr-2"></span>Deep Learning
+          <p className="text-xs text-gray-400 mt-1">SLURM, Docker, AWS, Linux</p>
+          <h4 className="text-sm font-bold flex items-start mt-3">
+            <span className="inline-block w-2 h-2 bg-[#B08642] rounded-full mr-2 mt-1.5 shrink-0"></span>Apps &amp; MLOps
           </h4>
-          <p className="text-xs text-gray-400">PyTorch, CUDA, Multi-GPU DDP</p>
-        </div>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>HPC &amp; DevOps
-          </h4>
-          <p className="text-xs text-gray-400">SLURM, Docker, AWS, Linux</p>
-        </div>
-
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold flex items-center">
-            <span className="inline-block w-2 h-2 bg-[#B08642] rounded-full mr-2"></span>Apps &amp; MLOps
-          </h4>
-          <p className="text-xs text-gray-400">FastAPI, Streamlit, W&amp;B</p>
+          <p className="text-xs text-gray-400 mt-1">FastAPI, Streamlit, W&amp;B</p>
         </div>
       </div>
 
     </div>
   }
   header={<SkillsVisual />}
-  className="md:col-span-1 md:row-span-2 md:order-4 overflow-hidden"
+  className="md:col-span-1 md:row-span-2 md:order-4 overflow-hidden md:[&>div:first-child]:flex-none md:[&>div:first-child]:h-auto md:[&>div:last-child]:flex-1 md:[&>div:last-child]:min-h-0 md:[&>div:last-child]:flex md:[&>div:last-child]:flex-col md:[&>div:last-child>div:last-child]:flex-1 md:[&>div:last-child>div:last-child]:min-h-0 md:[&>div:last-child>div:last-child]:flex md:[&>div:last-child>div:last-child]:flex-col"
 />
 
                 {/* Why It Matters - 使用简化的动物表情动画 */}
