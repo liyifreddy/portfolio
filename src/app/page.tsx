@@ -678,7 +678,7 @@ export default function Home() {
                 <BentoGridItem
   title="What I Do Best"
   description={
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-[calc(100%-3rem)] overflow-y-auto px-4 pb-4">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 h-[calc(100%-3rem)] overflow-y-auto px-2 pb-4">
       {/* Industrial AI */}
       <div className="space-y-3">
         <div className="flex flex-col items-start gap-5">
@@ -705,7 +705,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-base leading-relaxed text-gray-800">
-          Bridging AI with the physical world. I design multimodal visual representations for robotic manipulation and medical imaging, and evaluate what policies actually do, empowering machines to solve complex real-world challenges.
+          Bridging AI with the physical world. I design multimodal visual representations for robotic manipulation and medical imaging, and evaluate what policies actually do in complex real-world tasks.
         </p>
       </div>
 
@@ -806,7 +806,7 @@ export default function Home() {
 <BentoGridItem
   title="What's Next"
   description={
-    <div className="h-full p-4 flex flex-col">
+    <div className="h-full px-2 py-4 flex flex-col">
       <p className="text-base mb-2">
         Seeking <span className="text-black/70 font-semibold">immediate opportunities</span> in:
       </p>
@@ -814,34 +814,34 @@ export default function Home() {
       <div className="space-y-1 flex-grow">
         {/* Tier 1: Industrial AI */}
         <motion.div initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="flex items-center p-2 rounded-md bg-gray-200/20 border-l-2 border-[#B08642] h-auto">
-          <div className="mr-3 p-1.5 bg-[#fbf3e5] rounded-full shrink-0">
+          <div className="mr-2 p-1 bg-[#fbf3e5] rounded-full shrink-0">
             <IconSchool className="h-4 w-4 text-[#B08642]" />
           </div>
           <div className="min-w-0">
             <h4 className="text-base font-semibold text-[#B08642] truncate">PhD Positions</h4>
-            <p className="text-xs text-gray-600 line-clamp-2">World models &amp; evaluation</p>
+            <p className="text-xs text-gray-600 ">Representations, world models and rigorous evaluation for robot manipulation</p>
           </div>
         </motion.div>
 
         {/* Tier 2: Robotics & Vision */}
         <motion.div initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="flex items-center p-2 rounded-md bg-gray-200/20 border-l-2 border-[#B08642] h-auto">
-          <div className="mr-3 p-1.5 bg-[#fbf3e5] rounded-full shrink-0">
+          <div className="mr-2 p-1 bg-[#fbf3e5] rounded-full shrink-0">
             <IconRobot className="h-4 w-4 text-[#B08642]" />
           </div>
           <div className="min-w-0">
             <h4 className="text-base font-semibold text-[#B08642] truncate">Industrial Research</h4>
-            <p className="text-xs text-gray-600 line-clamp-2">Embodied AI &amp; manipulation</p>
+            <p className="text-xs text-gray-600 ">Robot learning and manipulation, from evaluation to real-world deployment</p>
           </div>
         </motion.div>
 
         {/* Tier 3: Vision & Medical Imaging */}
         <motion.div initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.3 }} className="flex items-center p-2 rounded-md bg-gray-200/20 border-l-2 border-[#B08642] h-auto">
-          <div className="mr-3 p-1.5 bg-[#fbf3e5] rounded-full shrink-0">
+          <div className="mr-2 p-1 bg-[#fbf3e5] rounded-full shrink-0">
             <IconStethoscope className="h-4 w-4 text-[#B08642]" />
           </div>
           <div className="min-w-0">
             <h4 className="text-base font-semibold text-[#B08642] truncate">Vision &amp; Medical AI</h4>
-            <p className="text-xs text-gray-600 line-clamp-2">Medical imaging under shift</p>
+            <p className="text-xs text-gray-600 ">Medical image analysis and evaluation under scarce labels and domain shift</p>
           </div>
         </motion.div>
       </div>
