@@ -23,7 +23,7 @@ export const rare26Project: Project = {
   organization: "EndoVis · MICCAI 2026 — solo entrant",
   timeframe: "July – September 2026",
   description:
-    "A solo challenge entry in medical imaging: a frozen backbone, a 4096-parameter read-out head, and 1835 pre-registered cross-center comparisons — 77% of which resolved nothing, and are published anyway.",
+    "A solo challenge entry in medical imaging: a frozen backbone, a 4096-parameter read-out head, and 1835 pre-registered cross-center comparisons, reported in full whether or not they found an improvement.",
   highlights: [
     "Asked whether the usual upgrades buy anything at this data scale, and measured the answer: with 158 positive training images, 11 pretrained backbones, 7 read-out heads, layer choice, one-class versus discriminant scoring, multiple-instance pooling, fusion, test-time augmentation and four robustness modules — 1835 paired cross-center comparisons in all",
     "None was detectably better than the delivered configuration in both cross-center directions; 1415 of the 1835 comparisons (77%) established no improvement, and every one is published with the rule that classified it",

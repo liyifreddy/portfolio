@@ -690,7 +690,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-base leading-relaxed text-gray-800">
-          Turning industrial data into production-ready AI. At Merck, my photoresist-blending models reached 83–95% first-time-right in testing, and I built the data pipeline for FRED 2.0, whose project team earned the Surface Gernsheim Award 2024 for efficiency.
+          Turning industrial data into production-ready AI. At Merck: photoresist-blending models at 83–95% first-time-right in testing, and the data pipeline behind the award-winning FRED 2.0 project.
         </p>
       </div>
 
@@ -705,7 +705,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-base leading-relaxed text-gray-800">
-          Bridging AI with the physical world. I design multimodal visual representations for robotic manipulation and medical imaging, empowering machines to solve complex real-world challenges.
+          Bridging AI with the physical world. I design multimodal visual representations for robotic manipulation and medical imaging, and evaluate what policies actually do, empowering machines to solve complex real-world challenges.
         </p>
       </div>
 
@@ -739,7 +739,7 @@ export default function Home() {
         <h4 className="text-sm font-bold flex items-center">
           <span className="inline-block w-2 h-2 bg-[#C19A49] rounded-full mr-2"></span>Object-Centric Representations
         </h4>
-        <p className="text-xs text-gray-400">Imitation Learning, Behavior Cloning, Slot Attention, DINO ViT, Action Chunking, Multi-View Fusion, ManiSkill3 / SAPIEN</p>
+        <p className="text-xs text-gray-400">Imitation Learning, Behavior Cloning, Slot Attention, DINO ViT, Action Chunking, Multi-View Fusion, ManiSkill3 / SAPIEN, Bimanual Manipulation, World-Action Models, Pose Estimation &amp; Motion Planning</p>
       </div>
 
       <div className="space-y-2">
@@ -755,7 +755,7 @@ export default function Home() {
         <h4 className="text-sm font-bold flex items-center">
           <span className="inline-block w-2 h-2 bg-[#D2A554] rounded-full mr-2"></span>Pre-Registered Protocols
         </h4>
-        <p className="text-xs text-gray-400">Failure Taxonomy, Paired Bootstrap, Nested Cross-Validation, Power Analysis, Label-Noise Sensitivity, Group-Leakage Control</p>
+        <p className="text-xs text-gray-400">Paired Comparisons, Re-run Noise Floors, Failure Funnels, Failure Taxonomy, Paired Bootstrap, Nested Cross-Validation, Power Analysis, Label-Noise Sensitivity, Group-Leakage Control</p>
       </div>
 
       <div className="space-y-2">
@@ -819,7 +819,7 @@ export default function Home() {
           </div>
           <div className="min-w-0">
             <h4 className="text-base font-semibold text-[#B08642] truncate">PhD Positions</h4>
-            <p className="text-xs text-gray-600 line-clamp-2">Self-supervised and object-centric representations, robustness under shift</p>
+            <p className="text-xs text-gray-600 line-clamp-2">Representations, world models and evaluation in robot learning</p>
           </div>
         </motion.div>
 
@@ -830,7 +830,7 @@ export default function Home() {
           </div>
           <div className="min-w-0">
             <h4 className="text-base font-semibold text-[#B08642] truncate">Industrial Research</h4>
-            <p className="text-xs text-gray-600 line-clamp-2">Robot perception and manipulation, representation learning under shift</p>
+            <p className="text-xs text-gray-600 line-clamp-2">Robot manipulation, representation learning and evaluation</p>
           </div>
         </motion.div>
 

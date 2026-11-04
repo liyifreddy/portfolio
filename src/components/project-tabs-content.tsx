@@ -135,6 +135,19 @@ const projectsData: Project[] = [
           </li>
         </ul>
 
+        <h3 className="text-xl font-bold mb-3">Infrastructure and Contributions</h3>
+        <ul className="list-disc pl-5 md:pl-8 space-y-1 mb-6">
+          <li>
+            Training ran on rented RTX 4090 (24 GB) instances, with up to four
+            GPUs per job.
+          </li>
+          <li>
+            I reported environment and evaluation issues to the organizers and
+            submitted fixes; five of my pull requests to the competition code
+            and its simulation framework were merged.
+          </li>
+        </ul>
+
         <h3 className="text-xl font-bold mb-3">Status</h3>
         <p className="mb-4 leading-relaxed">
           The real-robot final is under way. Further details will be published

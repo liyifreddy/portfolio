@@ -6,32 +6,32 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yili-dev.com"),
-  title: "Yi Li — Embodied AI & Object-Centric Vision",
+  title: "Yi Li — Robot Learning, Embodied AI & Object-Centric AI",
   description:
-    "Yi Li — M.Sc. Computer Science, TU Darmstadt. Object-centric visual representations for robotic manipulation. First-author paper at the RSS 2026 workshop From Perception to Action. Based in Darmstadt, Germany.",
+    "Yi Li — M.Sc. Computer Science, TU Darmstadt. Object-centric visual representations for robotic manipulation. First-author paper at the RSS 2026 workshop From Perception to Action. NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing. Based in Darmstadt, Germany.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
     siteName: "Yi Li",
-    title: "Yi Li — Embodied AI & Object-Centric Vision",
+    title: "Yi Li — Robot Learning, Embodied AI & Object-Centric AI",
     description:
-      "Object-centric visual representations for robotic manipulation. M.Sc. TU Darmstadt (IAS Lab × LIRIS). RSS 2026 workshop paper.",
+      "Object-centric visual representations for robotic manipulation. M.Sc. TU Darmstadt (IAS Lab × LIRIS). RSS 2026 workshop paper. NeurIPS 2026 RoboSynChallenge finalist.",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Yi Li — Embodied AI & Object-Centric Vision",
+        alt: "Yi Li — Robot Learning, Embodied AI & Object-Centric AI",
       },
     ],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yi Li — Embodied AI & Object-Centric Vision",
+    title: "Yi Li — Robot Learning, Embodied AI & Object-Centric AI",
     description:
-      "Object-centric visual representations for robotic manipulation.",
+      "Object-centric visual representations for robotic manipulation. NeurIPS 2026 RoboSynChallenge finalist.",
     images: ["/og.png"],
   },
   icons: {

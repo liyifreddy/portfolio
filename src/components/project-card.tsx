@@ -83,7 +83,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                   src={project.image}
                   alt={project.title}
                   fill
-                  className="object-cover"
+                  className={project.id === "robosyn" ? "object-contain md:object-cover" : "object-cover"}
                   loading="lazy" // 延迟加载
                 />
               </div>

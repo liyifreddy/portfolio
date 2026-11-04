@@ -1,6 +1,6 @@
 # yili-dev.com
 
-[![Yi Li — Embodied AI & Object-Centric Vision](.github/readme-banner.webp)](https://yili-dev.com)
+[![Yi Li — Robot Learning, Embodied AI & Object-Centric AI](.github/readme-banner.webp)](https://yili-dev.com)
 
 Hi — I'm Yi Li. This repo is the source of my personal site, **https://yili-dev.com**.
 If you landed here from the site, the site itself is the better read.
@@ -10,6 +10,9 @@ for robotic manipulation (first-author paper at the
 [RSS 2026 workshop *From Perception to Action*](https://arxiv.org/abs/2607.09825)). Alongside
 it I spent two years in industry as a working student at Merck KGaA — machine learning and
 delivery on real production data in semiconductor and chemical production.
+
+More recently I entered the NeurIPS 2026 RoboSynChallenge alone: 5th overall in the
+simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing.
 
 The site collects the work in one place: publications, research and industry
 projects with the actual numbers attached, the timeline, and what I'm looking for next
