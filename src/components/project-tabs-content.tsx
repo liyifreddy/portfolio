@@ -2530,7 +2530,7 @@ const projectsData: Project[] = [
         </ul>
 
         <h3 className="text-xl font-bold mb-3 mt-6">How to Use It</h3>
-        <pre className="bg-[#f5f2eb] rounded-md p-3 mb-4 text-sm overflow-x-auto whitespace-pre">{`pipx install git+https://github.com/liyifreddy/wombat-gate
+        <pre className="bg-[#f5f2eb] rounded-md p-3 mb-4 text-sm overflow-x-auto whitespace-pre">{`pipx install wombat-gate
 
 wombat-gate commit -n -m "fix parser" -- src/parser   # dry run
 wombat-gate commit -m "fix parser" -- src/parser      # commit only these paths
@@ -2568,11 +2568,12 @@ wombat-gate run -- git push                           # push, in turn`}</pre>
     organization: "Personal · open source (MIT)",
     timeframe: "October 2026",
     description:
-      "Heavy-job slots and memory limits for many AI coding agents on one machine, plus a session roster to bring them back after a crash.",
+      "Heavy-job slots and memory limits for many AI coding agents on one machine; it watches running jobs and flags processes stuck in the kernel.",
     highlights: [
       "Heavy jobs wait for a slot and free memory, then run under a memory cap",
       "Memory is admitted by committed amount, then corrected from the measured peak once a job has run for 60 seconds",
-      "A Claude Code session roster (save / restore), plus checks for leftover processes and machine health",
+      "A roster of who is running and who was lost after a crash, plus checks for leftover processes and machine health",
+      "A watcher pauses a job before it takes the machine down, and flags processes stuck in the kernel",
       "Written during the RoboSyn challenge, after the machine ran out of memory, the shared drive dropped, and every session went down together",
       "I set the requirements, the design and the review; the code was written with AI coding agents",
     ],
@@ -2599,21 +2600,22 @@ wombat-gate run -- git push                           # push, in turn`}</pre>
             measured peak once a job has run for 60 seconds.
           </li>
           <li>
-            A roster of Claude Code sessions: save the open sessions, and
-            restore them after a crash.
+            A roster of who is running and who was lost after a crash, plus
+            checks for leftover processes and machine health.
           </li>
           <li>
-            Some memory-accounting and session-registry extensions are still
-            in my local versions and not yet released.
+            A watcher pauses a job before it takes the machine down, and
+            flags processes stuck in the kernel.
           </li>
         </ul>
 
         <h3 className="text-xl font-bold mb-3 mt-6">How to Use It</h3>
-        <pre className="bg-[#f5f2eb] rounded-md p-3 mb-4 text-sm overflow-x-auto whitespace-pre">{`pipx install git+https://github.com/liyifreddy/dingo-pack
+        <pre className="bg-[#f5f2eb] rounded-md p-3 mb-4 text-sm overflow-x-auto whitespace-pre">{`pipx install dingo-pack
 
 dingo-pack run --heavy --mem 4G -- pytest   # wait for a slot and 4 GB, then run
-dingo-pack save                             # remember the open sessions
-dingo-pack restore                          # bring them back
+dingo-pack list                             # after a crash: which sessions were lost
+dingo-pack resume --midway --via print      # the command that continues each
+dingo-pack stuck                            # processes stuck in the kernel
 dingo-pack ghosts                           # processes whose session is gone
 dingo-pack doctor                           # what is wrong with this machine now`}</pre>
         <p className="mb-6 leading-relaxed">
