@@ -2643,6 +2643,163 @@ dingo-pack doctor                           # what is wrong with this machine no
     ),
   },
   {
+    id: "boobook-watch",
+    title: "boobook-watch: Unattended GPU Job Chains",
+    organization: "Personal · open source (MIT)",
+    timeframe: "November 2026",
+    description:
+      "A watchdog and patrol for multi-step jobs on rented GPU machines: one step finishes, the next one starts, and someone finds out when a chain stops.",
+    highlights: [
+      "A watchdog on the GPU machine starts the next step when one is done, and retries, sweeps leftover processes or falls back when one crashes",
+      "A patrol from your own computer puts every machine on one board and says what stopped and what to do",
+      "Multi-day runs on rented Linux GPU machines, patrolled over ssh from WSL2",
+      "Grew out of a multi-week project in which dozens of rented GPU machines ran evaluation and data-generation chains around the clock",
+      "I set the requirements, the design and the review; the code was written with AI coding agents",
+    ],
+    skills: ["Python", "Linux / WSL", "SSH", "NVIDIA GPUs", "Open Source"],
+    image: "/projects/boobook-watch.webp",
+    category: "personal",
+    content: (
+      <div className="text-[#333333]">
+        <h3 className="text-xl font-bold mb-3 mt-2">The Problem</h3>
+        <p className="mb-6 leading-relaxed">
+          Rented GPU machines are billed whether they work or not, and chains
+          of generate, train and evaluate steps often run while nobody is
+          watching. When a step dies at night, the machine can sit idle until
+          someone happens to look.
+        </p>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">What It Does</h3>
+        <ul className="list-disc pl-5 md:pl-8 space-y-2 mb-6">
+          <li>
+            Relay: when one step is done, the next one starts.
+          </li>
+          <li>
+            Self-rescue: after a crash it retries, sweeps leftovers or falls
+            back.
+          </li>
+          <li>
+            Patrol: one board for every machine, including which chains stopped.
+          </li>
+          <li>
+            Optional switches: check a new card first, spot someone else on the
+            card, shut down on time.
+          </li>
+        </ul>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">How to Use It</h3>
+        <pre className="bg-[#f5f2eb] rounded-md p-3 mb-4 text-sm overflow-x-auto whitespace-pre">{`pip install boobook-watch
+
+boobook init                                        # asks a few questions, writes a demo plan
+boobook up local ~/boobook-deploy/plans/hello.json  # start the watchdog
+boobook patrol                                      # read the machine, write the board`}</pre>
+        <p className="mb-6 leading-relaxed">
+          Pure Python standard library, and it pushes no notifications unless
+          you turn them on. The watchdog needs Linux. I set the requirements,
+          designed the behavior and reviewed the implementation produced with
+          coding agents.
+        </p>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">Get It</h3>
+        <p className="mb-4 leading-relaxed">
+          Public on{" "}
+          <LinkPreview
+            url="https://github.com/liyifreddy/boobook-watch"
+            className="text-[#FD6142] hover:underline"
+          >
+            GitHub
+          </LinkPreview>{" "}
+          under MIT, and on{" "}
+          <LinkPreview
+            url="https://pypi.org/project/boobook-watch/"
+            className="text-[#FD6142] hover:underline"
+          >
+            PyPI
+          </LinkPreview>
+          .
+        </p>
+      </div>
+    ),
+  },
+  {
+    id: "shepherd-dispatch",
+    title: "shepherd-dispatch: One Operator, Many Agents",
+    organization: "Personal · open source (MIT)",
+    timeframe: "November 2026",
+    description:
+      "One operator agent starts, watches and messages many command-line coding agents in tmux, collects what they hand in, and brings them back after a restart.",
+    highlights: [
+      "Starts each session by role (tool and model) in a tmux window, delivers messages and checks that they arrived",
+      "Status lines and requests from every session's log land in one inbox",
+      "After a reboot, one command brings the sessions back",
+      "I use it daily in my own research and projects",
+      "I set the requirements, the design and the review; the code was written with AI coding agents",
+    ],
+    skills: ["Python", "tmux", "Linux / WSL", "Claude Code", "Codex", "Open Source"],
+    image: "/projects/shepherd-dispatch.webp",
+    category: "personal",
+    content: (
+      <div className="text-[#333333]">
+        <h3 className="text-xl font-bold mb-3 mt-2">The Problem</h3>
+        <p className="mb-6 leading-relaxed">
+          With many coding agents running in parallel, the bookkeeping becomes
+          a job of its own: which session is doing what, whether a message
+          arrived, what has been handed in, and how to get everything back
+          after a reboot.
+        </p>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">What It Does</h3>
+        <ul className="list-disc pl-5 md:pl-8 space-y-2 mb-6">
+          <li>
+            One operator agent starts and watches the other sessions in tmux.
+          </li>
+          <li>
+            Messages are pasted into a session and checked against its
+            transcript.
+          </li>
+          <li>
+            An inbox collects status lines and requests from every session.
+          </li>
+          <li>
+            Claude Code and OpenCode run as interactive sessions, Codex in
+            headless runs.
+          </li>
+        </ul>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">How to Use It</h3>
+        <pre className="bg-[#f5f2eb] rounded-md p-3 mb-4 text-sm overflow-x-auto whitespace-pre">{`pip install shepherd-dispatch
+
+shepherd skill install   # the operator skill for Claude Code
+shepherd op              # start the operator; the first run sets things up with you
+shepherd attach          # look at the sessions`}</pre>
+        <p className="mb-6 leading-relaxed">
+          The tool itself decides nothing: it keeps the session ledger and
+          carries messages. I set the requirements, designed the behavior and
+          reviewed the implementation produced with coding agents.
+        </p>
+
+        <h3 className="text-xl font-bold mb-3 mt-6">Get It</h3>
+        <p className="mb-4 leading-relaxed">
+          Public on{" "}
+          <LinkPreview
+            url="https://github.com/liyifreddy/shepherd-dispatch"
+            className="text-[#FD6142] hover:underline"
+          >
+            GitHub
+          </LinkPreview>{" "}
+          under MIT, and on{" "}
+          <LinkPreview
+            url="https://pypi.org/project/shepherd-dispatch/"
+            className="text-[#FD6142] hover:underline"
+          >
+            PyPI
+          </LinkPreview>
+          .
+        </p>
+      </div>
+    ),
+  },
+  {
     id: "infinitas-comedy",
     title: "Founder of Infinitas Comedy Club",
     organization: "Infinitas Comedy Club",
