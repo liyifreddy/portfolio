@@ -2729,11 +2729,14 @@ boobook patrol                                      # read the machine, write th
     organization: "Personal · open source (MIT)",
     timeframe: "November 2026",
     description:
-      "One operator agent starts, watches and messages many command-line coding agents in tmux, collects what they hand in, and brings them back after a restart.",
+      "One operator agent runs a crowd of command-line coding agents in tmux; you only talk to the operator. A small command-line tool keeps the books and carries the messages.",
     highlights: [
-      "Starts each session by role (tool and model) in a tmux window, delivers messages and checks that they arrived",
-      "Status lines and requests from every session's log land in one inbox",
-      "After a reboot, one command brings the sessions back",
+      "One operator runs the crew: a code agent (Claude Code, OpenCode or Codex) with shepherd's skill reads, sums up and suggests; you only talk to it",
+      "Starts sessions by role and logs each one automatically",
+      "Messages across tools, with delivery checked against the session's transcript",
+      "Always listening in the background; a finished or stuck session wakes the operator",
+      "Shows who works, who is stuck, who waits for you and who needs a hand-over",
+      "One command after a reboot brings the sessions back, with a hand-over for the next operator",
       "I use it daily in my own research and projects",
       "I set the requirements, the design and the review; the code was written with AI coding agents",
     ],
@@ -2753,20 +2756,29 @@ boobook patrol                                      # read the machine, write th
         <h3 className="text-xl font-bold mb-3 mt-6">What It Does</h3>
         <ul className="list-disc pl-5 md:pl-8 space-y-2 mb-6">
           <li>
-            One operator agent starts and watches the other sessions in tmux.
+            <strong>One operator runs the crew.</strong> The operator is a code agent (Claude Code, OpenCode or Codex) running with shepherd&apos;s skill. It reads the logs, sums up, judges and suggests; you only talk to it.
           </li>
           <li>
-            Messages are pasted into a session and checked against its
-            transcript.
+            <strong>Start by role, logged automatically.</strong> The command line picks tool and model for the role, checks name, launch prompt and log path first, and records each session.
           </li>
           <li>
-            An inbox collects status lines and requests from every session.
+            <strong>Messages across tools, delivery checked.</strong> A message is pasted into a session and checked against its transcript; sessions can pass messages to each other, also between Claude Code and OpenCode.
           </li>
           <li>
-            Claude Code and OpenCode run as interactive sessions, Codex in
-            headless runs.
+            <strong>Always listening, wakes the operator.</strong> An inbox collects status lines and requests from every session in the background; a finished or stuck session wakes the operator.
+          </li>
+          <li>
+            <strong>Who works, who is stuck, who hands over.</strong> Who is running, who is stuck, who waits for your OK, whose context is nearly full.
+          </li>
+          <li>
+            <strong>One command after a reboot, a clean hand-over.</strong> Sessions come back with one command; at the end of the day the operator walks a hand-over checklist.
           </li>
         </ul>
+        <p className="mb-6 leading-relaxed">
+          The first run sets things up with you; with Remote Control on you can
+          follow the operator from your phone. Claude Code and OpenCode run as
+          interactive sessions, Codex in headless runs.
+        </p>
 
         <h3 className="text-xl font-bold mb-3 mt-6">How to Use It</h3>
         <pre className="bg-[#f5f2eb] rounded-md p-3 mb-4 text-sm overflow-x-auto whitespace-pre">{`pip install shepherd-dispatch
@@ -2775,8 +2787,8 @@ shepherd skill install   # the operator skill for Claude Code
 shepherd op              # start the operator; the first run sets things up with you
 shepherd attach          # look at the sessions`}</pre>
         <p className="mb-6 leading-relaxed">
-          The tool itself decides nothing: it keeps the session ledger and
-          carries messages. I set the requirements, designed the behavior and
+          The command-line tool decides nothing: it keeps the session ledger
+          and carries messages. The operator suggests; you decide. I set the requirements, designed the behavior and
           reviewed the implementation produced with coding agents.
         </p>
 
