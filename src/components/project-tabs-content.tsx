@@ -19,20 +19,22 @@ const projectsData: Project[] = [
     id: "robosyn",
     title: "NeurIPS 2026 RoboSynChallenge",
     organization: "NeurIPS 2026 competition · Team OC-Manip (solo)",
-    timeframe: "August 2026 - present",
+    timeframe: "August – December 2026",
     description:
-      "Solo entry in a NeurIPS 2026 bimanual manipulation competition: I built and evaluated policies for all ten multi-stage tasks, combining a fine-tuned world-action model with visual estimation and motion planning.",
+      "Solo entry in a NeurIPS 2026 bimanual manipulation competition: I built the whole pipeline for all ten tasks — scripted experts, demonstrations, fine-tuned world-action models with helper modules, and evaluation — and took it to the real-robot final.",
     highlights: [
-      "NeurIPS 2026 RoboSynChallenge — 5th overall in the simulation round (solo); advanced to the real-robot final (21 teams); final round ongoing",
+      "NeurIPS 2026 RoboSynChallenge — 5th by overall score in the simulation round (solo); advanced to the real-robot final (21 teams)",
       "Ten bimanual tasks, each with 4–7 stages and 350–1000 steps per episode, including hand-to-hand handovers and steps that require millimeter-level precision",
       "Delivered all ten tasks alone through two routes: fine-tuning a world-action model on demonstrations I generated, and visual estimation combined with motion planning",
       "Built evaluation into the whole development process: paired comparisons, re-run noise and failure analysis decided which changes went into the submission",
+      "For the real-robot final: 22k+ demonstrations over 1.3× the official randomization ranges, 41 real demonstrations per task mixed into training, and start-pose randomization and joint-limit clipping set from the real episodes",
     ],
     skills: [
       "Robot Learning",
       "Bimanual Manipulation",
       "Imitation Learning",
       "World-Action Models",
+      "Sim-to-Real",
       "Pose Estimation",
       "Motion Planning",
       "Evaluation",
@@ -43,6 +45,7 @@ const projectsData: Project[] = [
       "Diffusion Policy",
       "SmolVLA",
       "LeRobot",
+      "RoboTwin 2.0",
       "Multi-GPU DDP",
       "Weights & Biases",
     ],
@@ -58,8 +61,8 @@ const projectsData: Project[] = [
           organizers on a shared real dual-arm platform in the final.
         </p>
         <p className="mb-4 leading-relaxed font-medium text-[#816334]">
-          5th overall in the simulation round (solo); advanced to the
-          real-robot final (21 teams); final round ongoing.
+          5th by overall score in the simulation round (solo); advanced to
+          the real-robot final (21 teams).
         </p>
         <p className="mb-6 leading-relaxed">
           I entered alone as team OC-Manip and delivered policies for all ten
@@ -93,11 +96,14 @@ const projectsData: Project[] = [
             the simulator.
           </li>
           <li>
-            Evaluated the experts first and fixed them where they failed. A
-            fix was kept only if it did not narrow coverage or break cases
-            that already worked. In total I repaired the scripted experts on
-            eight of the ten tasks, each according to its root cause: coverage,
-            execution success or margin.
+            Wrote the scripted experts for all ten tasks myself and checked
+            each one before generating data at scale: coverage of initial
+            conditions, execution success, and the margin left at each stage.
+          </li>
+          <li>
+            For the final, generated 1.2k–2.7k demonstrations per task (22k+
+            in total) over 1.3× the official randomization ranges and eight
+            randomization families, each checked in every episode.
           </li>
         </ul>
 
@@ -146,26 +152,46 @@ const projectsData: Project[] = [
         <h3 className="text-xl font-bold mb-3">Infrastructure and Contributions</h3>
         <ul className="list-disc pl-5 md:pl-8 space-y-1 mb-6">
           <li>
-            Training ran on rented RTX 4090 (24 GB) instances, with up to four
-            GPUs per job.
+            12,000+ GPU hours over both rounds, with up to 104 GPUs running at
+            once across two cloud providers (RTX 4090 / 5090, L40 / L40S).
           </li>
           <li>
             I reported environment and evaluation issues to the organizers and
-            submitted fixes; five of my pull requests to the competition code
-            and its simulation framework were merged.
+            submitted fixes: 26 issues and 23 pull requests on the competition
+            code and its frameworks, five of them merged.
           </li>
           <li>
             Three of my issue reports were acted on by the organizers: two led
             to fixes in the environment, and one was added to the
             evaluation&apos;s compliance checks.
           </li>
+          <li>
+            Built open-source tools to keep many parallel experiments from
+            interfering with each other (see Open Source).
+          </li>
         </ul>
 
-        <h3 className="text-xl font-bold mb-3">Status</h3>
+        <h3 className="text-xl font-bold mb-3">Final Round: Toward the Real Robot</h3>
         <p className="mb-4 leading-relaxed">
-          Final models are due before 15 November 2026, when the organizers
-          begin evaluating the finalists&apos; policies on the real dual-arm
-          platform. Further details will be published after the final round.
+          The organizers ran the finalists&apos; policies on a shared real
+          dual-arm platform, with no on-site tuning. For sim-to-real transfer I
+          mixed in 41 real demonstrations per task, located the real objects
+          with V-JEPA keypoints to build a test set that follows the real
+          distribution and to fill its coverage gaps, set start-pose
+          randomization and joint-limit clipping from the real episodes, and
+          added keypoint-guided corrective controllers. Final models were
+          submitted on 16 November 2026.
+        </p>
+        <p className="mb-4 leading-relaxed">
+          Code:{" "}
+          <a
+            href="https://github.com/liyifreddy/NeurIPS2026-RoboSynChallenge-Final-Round-Submission"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#816334] underline"
+          >
+            final-round submission
+          </a>
         </p>
       </div>
     ),
