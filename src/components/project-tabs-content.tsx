@@ -27,7 +27,7 @@ const projectsData: Project[] = [
       "Ten bimanual tasks, each with 4–7 stages and 350–1000 steps per episode, including hand-to-hand handovers and steps that require millimeter-level precision",
       "Delivered all ten tasks alone through two routes: fine-tuning a world-action model on demonstrations I generated, and visual estimation combined with motion planning",
       "Built evaluation into the whole development process: paired comparisons, re-run noise and failure analysis decided which changes went into the submission",
-      "For the real-robot final: 22k+ demonstrations over 1.3× the official randomization ranges, 41 real demonstrations per task mixed into training, and start-pose randomization and joint-limit clipping set from the real episodes",
+      "For the real-robot final: 29k+ demonstrations over 1.3× the official randomization ranges, 41 real demonstrations per task mixed into training, and start-pose randomization and joint-limit clipping set from the real episodes",
     ],
     skills: [
       "Robot Learning",
@@ -101,7 +101,7 @@ const projectsData: Project[] = [
             conditions, execution success, and the margin left at each stage.
           </li>
           <li>
-            For the final, generated 1.2k–2.7k demonstrations per task (22k+
+            For the final, generated 1.2k–2.7k demonstrations per task (29k+
             in total) over 1.3× the official randomization ranges and eight
             randomization families, each checked in every episode.
           </li>
